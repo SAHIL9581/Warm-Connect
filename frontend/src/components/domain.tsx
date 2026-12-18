@@ -276,8 +276,9 @@ export function AllocationPreview({ result }: { result: AllocationResult }) {
       <ItemChips items={Object.entries(s.items_allocated).map(([item, qty]) => ({ item, qty }))} />
       <ul className="space-y-3">
         {result.missions.map((m, i) => (
-          <li key={m.id} className="rounded-xl p-3 ring-1 ring-navy/10" style={{ borderLeft: `5px solid ${ROUTE_COLORS[i % ROUTE_COLORS.length]}` }}>
+          <li key={m.id} className="rounded-xl p-3 ring-1 ring-navy/10">
             <div className="flex flex-wrap items-center gap-2">
+              <span className="size-3 shrink-0 rounded-full" style={{ background: ROUTE_COLORS[i % ROUTE_COLORS.length] }} title="Route colour on map" aria-hidden />
               <span aria-hidden>{VEHICLE_EMOJI[m.vehicle]}</span>
               <span className="font-semibold">{m.volunteer_name}</span>
               <span className="text-sm text-slate-500">from {m.hub_name}</span>

@@ -89,7 +89,7 @@ function BriefCard({ id }: { id: string }) {
   return (
     <Card className="p-4">
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h2 className="mr-auto flex items-center gap-2 font-semibold"><Sparkles className="size-5 text-violet-600" aria-hidden />{t('brief')}</h2>
+        <h2 className="mr-auto flex items-center gap-2 font-semibold"><Sparkles className="size-5 text-ember-600" aria-hidden />{t('brief')}</h2>
         <div className="flex rounded-lg bg-navy/5 p-0.5" role="group" aria-label="Brief language">
           {(['en', 'hi'] as const).map((l) => (
             <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)} className={cx('min-h-8 rounded-md px-2 text-xs font-semibold', lang === l ? 'bg-white shadow-sm' : 'text-slate-500')}>{l === 'en' ? 'English' : 'हिंदी'}</button>
