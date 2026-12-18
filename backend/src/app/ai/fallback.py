@@ -237,15 +237,15 @@ def night_brief(ctx: dict, lang: str) -> NightBrief:
     vtxt = ", ".join(f"{n} {v}" for v, n in vols.items())
     first = top[0] if top else None
     if lang == "hi":
-        headline = (f"आज रात {coldest:.0f} °C जैसी ठंड: {len(surge)} ज़ोन में शीत लहर" if surge else
-                    f"आज रात {coldest:.0f} °C जैसी ठंड: {len([z for z in zones if z['wvi'] >= 55])} ज़ोन उच्च जोखिम में")
+        headline = (f"आज रात {coldest:.0f} °C तक जैसी ठंड: {len(surge)} ज़ोन में शीत लहर" if surge else
+                    f"आज रात {coldest:.0f} °C तक जैसी ठंड: {len([z for z in zones if z['wvi'] >= 55])} ज़ोन उच्च जोखिम में")
         situation = (f"सबसे कमज़ोर ज़ोन {first['name']} (WVI {first['wvi']}) है। " if first else "") + \
             f"{ctx['open_needs']} खुली माँगें, कुल {ctx['open_people']} लोग इंतज़ार में हैं।"
         plan = f"{vcount} स्वयंसेवक उपलब्ध ({vtxt})। पहले {', '.join(z['name'] for z in top[:2])} के लिए 21:00 से पहले निकलें।"
     else:
         hot = len(surge) or len([z for z in zones if z["wvi"] >= 55])
-        headline = (f"Feels like {coldest:.0f} °C tonight: {hot} zones on cold-surge watch" if surge else
-                    f"Feels like {coldest:.0f} °C tonight: {hot} zones at high vulnerability")
+        headline = (f"Down to {coldest:.0f} °C feels-like tonight: {hot} zones on cold-surge watch" if surge else
+                    f"Down to {coldest:.0f} °C feels-like tonight: {hot} zones at high vulnerability")
         situation = (f"The most vulnerable zone is {first['name']} (WVI {first['wvi']}). " if first else "") + \
             f"{ctx['open_needs']} open requests cover {ctx['open_people']} people waiting for help."
         plan = (f"{vcount} volunteers available ({vtxt}). Dispatch first to "
@@ -266,5 +266,5 @@ def mission_brief(m, lang: str) -> MissionBrief:
             pickup_checklist=pick, stop_notes=stops, safety=SAFETY["hi"][:3], language="hi")
     return MissionBrief(
         greeting=f"Hi {first}, thank you for heading out tonight.",
-        summary=f"Pick up at {m.hub_name}. {len(m.stops)} stops, {m.total_km} km, about {m.est_minutes} minutes.",
+        summary=f"Pick up at {m.hub_name}. {len(m.stops)} stop{"" if len(m.stops) == 1 else "s"}, {m.total_km} km, about {m.est_minutes} minutes.",
         pickup_checklist=pick, stop_notes=stops, safety=SAFETY["en"][:3], language="en")

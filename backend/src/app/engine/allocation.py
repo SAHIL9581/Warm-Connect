@@ -320,7 +320,7 @@ def run_allocation(store: Store, dry_run: bool = True, notifier=None) -> dict:
         for m in result["missions"]:
             notifier.publish(
                 f"volunteer:{m.volunteer_id}",
-                f"WarmConnect mission: {len(m.stops)} stops from {m.hub_name}",
+                f"WarmConnect mission: {len(m.stops)} stop{"" if len(m.stops) == 1 else "s"} from {m.hub_name}",
                 mission_text(m),
             )
     result["committed"] = True
@@ -330,7 +330,7 @@ def run_allocation(store: Store, dry_run: bool = True, notifier=None) -> dict:
 def mission_text(m: Mission) -> str:
     lines = [f"Hi {m.volunteer_name.split()[0]}, tonight's mission is ready.",
              f"Pick up at {m.hub_name}: " + ", ".join(label(a.item, a.qty) for a in m.load) + ".",
-             f"{len(m.stops)} stops · {m.total_km} km · about {m.est_minutes} min.", ""]
+             f"{len(m.stops)} stop{"" if len(m.stops) == 1 else "s"} · {m.total_km} km · about {m.est_minutes} min.", ""]
     for s in m.stops:
         lines.append(f"{s.seq}. {s.label} — " + ", ".join(label(a.item, a.qty) for a in s.items))
     lines += ["", "Go in pairs, ask consent before giving, never photograph faces. Unresponsive person: call 112."]
