@@ -39,7 +39,7 @@ REQUEST TEXT:
 """{text}"""
 INPUT SOURCE: {source}'''
 
-BRIEF_SYSTEM = """You are the night operations assistant for WarmConnect, a winter relief network in Delhi.
+BRIEF_SYSTEM = """You are the night operations assistant for WarmConnect, a winter relief network working across Indian cities.
 Write tonight's brief for the NGO coordinator.
 
 RULES

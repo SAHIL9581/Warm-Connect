@@ -54,6 +54,7 @@ class Zone(BaseModel):
     lat: float
     lon: float
     radius_km: float
+    city: str = ""
     landmarks: list[str]
     unsheltered_est: int
     shelter_capacity: int
@@ -68,6 +69,7 @@ class Hub(BaseModel):
     lon: float
     address: str
     open_hours: str
+    city: str = ""
 
 
 class StockLot(BaseModel):
@@ -197,8 +199,8 @@ class DuplicateCheck(BaseModel):
 
 
 class NeedCreate(BaseModel):
-    lat: float = Field(ge=-90, le=90)
-    lon: float = Field(ge=-180, le=180)
+    lat: float = Field(ge=6.0, le=37.6, description="within India")
+    lon: float = Field(ge=68.0, le=97.5, description="within India")
     location_text: str = Field("", max_length=200)
     people_count: int = Field(ge=1, le=500)
     children_count: int = Field(0, ge=0, le=500)

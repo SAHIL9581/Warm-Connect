@@ -27,7 +27,7 @@ A public **Impact** page shows anonymised totals and a live delivery feed.
 
 ## 3. How it works
 
-**Winter Vulnerability Index (WVI).** Open-Meteo gives tonight's (18:00–08:00 IST) minimum feels-like temperature for each of 18 Delhi zones. We combine it with exposure, shelter gap, open-request pressure and frailty:
+**Winter Vulnerability Index (WVI).** Open-Meteo gives tonight's (18:00–08:00 IST) minimum feels-like temperature for every zone, across 8 demo cities and any new place a report comes from. We combine it with exposure, shelter gap, open-request pressure and frailty:
 
 ```
 WVI = 100 · (0.35·cold + 0.25·exposure + 0.15·shelter_gap + 0.15·pressure + 0.10·frailty)
@@ -89,7 +89,7 @@ flowchart LR
 ## 5. Impact and who uses it this season
 
 - **Who it's for:**
-  - NGO night-shelter and outreach teams that already run blanket drives in Delhi;
+  - NGO night-shelter and outreach teams that already run blanket drives in North Indian cities;
   - the citizens who spot people in the cold;
   - the donors and volunteers who want their effort to land where it matters.
 - **Run cost:** almost nothing. It is fully serverless and pay-per-request, and idle cost is close to zero. One SAM deploy sets up a new city.
@@ -97,7 +97,7 @@ flowchart LR
   - the coordinator's first decision moves from "who shouts loudest" to "which zone the WVI ranks highest";
   - one click turns stock and volunteers into routed missions;
   - every donor gets proof of delivery.
-- **Demo data:** the build ships a clearly labelled demo city: 18 zones, 3 hubs, 8 volunteers, 12 requests and 5 pledges. Zone estimates are illustrative, and a real deployment would load DUSIB, census or NGO survey data.
+- **Demo data:** the build ships clearly labelled demo data for 8 cities (Delhi, Srinagar, Chandigarh, Lucknow, Patna, Jaipur, Kolkata, Mumbai): 31 zones, 10 hubs, 16 volunteers, 17 requests and 5 pledges. A report from anywhere else in India starts a new zone automatically. Zone estimates are illustrative, and a real deployment would load census, shelter-board or NGO survey data.
 
 ## 6. Responsible AI and privacy
 
@@ -117,10 +117,10 @@ flowchart LR
 
 ## 7. What's next
 
-- Real DUSIB shelter capacity and NGO survey data in place of the demo estimates.
+- Real shelter capacity (DUSIB and state boards) and NGO survey data in place of the demo estimates.
 - WhatsApp intake through **Amazon End User Messaging**, so reporters can just forward a voice note.
 - Coordinator sign-in with Amazon Cognito, replacing the demo key.
-- Multiple cities (Lucknow, Patna, Chandigarh) using the same stack with a per-city seed.
+- A coordinator role per city, so each NGO sees and dispatches only its own city.
 - Photo-of-a-handwritten-list intake with Gemini vision.
 
 ## 8. AI tools used

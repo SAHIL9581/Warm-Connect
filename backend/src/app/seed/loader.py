@@ -6,7 +6,7 @@ from app import repo
 from app.models import Hub, LedgerEvent, Need, NeedItem, Pledge, Volunteer, Zone, new_id, utcnow
 from app.store import Store
 
-SEED_PATH = Path(__file__).with_name("delhi_seed.json")
+SEED_PATH = Path(__file__).with_name("india_seed.json")
 
 
 def load_seed() -> dict:
@@ -19,7 +19,7 @@ def ensure_seeded(store: Store) -> None:
 
 
 def reset_demo(store: Store) -> dict:
-    """Wipe every app item and load the Delhi demo seed. Idempotent."""
+    """Wipe every app item and load the India-wide demo seed. Idempotent."""
     from app.engine.priority import refresh_priorities
 
     seed = load_seed()

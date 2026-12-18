@@ -28,6 +28,11 @@ def meteo_payload(n: int, feels: float = 3.0) -> list[dict]:
     return [block for _ in range(n)]
 
 
+def points(req) -> int:
+    """How many locations the app asked Open-Meteo for (one per zone)."""
+    return len(req.url.params["latitude"].split(","))
+
+
 @pytest.fixture
 def store():
     s = MemoryStore()
@@ -40,7 +45,7 @@ def store():
 @pytest.fixture
 def meteo():
     with respx.mock(assert_all_called=False) as mock:
-        route = mock.get(URL).mock(return_value=Response(200, json=meteo_payload(18)))
+        route = mock.get(URL).mock(side_effect=lambda req: Response(200, json=meteo_payload(points(req))))
         yield route
 
 

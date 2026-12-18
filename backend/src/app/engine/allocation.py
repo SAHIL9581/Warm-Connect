@@ -15,7 +15,7 @@ from datetime import datetime
 from app import repo
 from app.catalog import ITEMS, VEHICLES, label, volume
 from app.engine.routing import route
-from app.geo import haversine_km
+from app.geo import MAX_HUB_KM, MAX_VOLUNTEER_KM, haversine_km
 from app.models import (
     AllocItem,
     Hub,
@@ -136,7 +136,7 @@ def allocate(needs: list[Need], hubs: list[Hub], lots_by_hub: dict[str, list[Sto
     # 1-2. priority order, source each item from the nearest hub that has stock
     ordered = sorted(needs, key=lambda n: (-n.priority, n.created_at))
     for n in ordered:
-        near = sorted(hubs, key=lambda h: _dist(n, h))
+        near = sorted((h for h in hubs if _dist(n, h) <= MAX_HUB_KM), key=lambda h: _dist(n, h))
         for item, rem in n.remaining().items():
             rem -= flight.get(n.id, {}).get(item, 0)
             for h in near:
@@ -150,7 +150,7 @@ def allocate(needs: list[Need], hubs: list[Hub], lots_by_hub: dict[str, list[Sto
                     rem -= got
             if rem > 0:
                 unmet.append({"need_id": n.id, "zone_name": zone_names.get(n.zone_id, n.zone_id),
-                              "item": item, "qty": rem, "reason": "no_stock"})
+                              "item": item, "qty": rem, "reason": "no_stock" if near else "no_hub_nearby"})
 
     # 3. group by hub; hubs with the most urgent work pick volunteers first
     by_hub: dict[str, list[Demand]] = defaultdict(list)
@@ -162,7 +162,7 @@ def allocate(needs: list[Need], hubs: list[Hub], lots_by_hub: dict[str, list[Sto
 
     for hid in hub_order:
         hub = hub_by_id[hid]
-        cands = sorted(avail, key=lambda v: _dist(v, hub))
+        cands = sorted((v for v in avail if _dist(v, hub) <= MAX_VOLUNTEER_KM), key=lambda v: _dist(v, hub))
         queue: list[Demand] = []
         max_cap = max((VEHICLES[v.vehicle]["capacity"] for v in cands), default=0)
         for d in by_hub[hid]:

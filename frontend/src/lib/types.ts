@@ -18,7 +18,7 @@ export interface Vehicle { id: string; capacity: number; speed_kmh: number }
 export interface Catalog { items: CatalogItem[]; vehicles: Vehicle[] }
 
 export interface Zone {
-  id: string; name: string; lat: number; lon: number; radius_km: number; landmarks: string[]
+  id: string; name: string; city: string; lat: number; lon: number; radius_km: number; landmarks: string[]
   unsheltered_est: number; shelter_capacity: number; elderly_child_share: number; notes: string
   wvi: number; level: WviLevel; components: Record<string, number>; drivers: string[]
   tonight_min_feels_c: number; tonight_min_temp_c: number; max_wind_kmh: number
@@ -27,7 +27,7 @@ export interface Zone {
 export interface ZonesResponse { generated_at: string; weather_source: string; zones: Zone[] }
 
 export interface Hub {
-  id: string; name: string; lat: number; lon: number; address: string; open_hours: string
+  id: string; name: string; city: string; lat: number; lon: number; address: string; open_hours: string
   stock: Record<string, number>
 }
 

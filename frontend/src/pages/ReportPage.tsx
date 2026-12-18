@@ -5,10 +5,11 @@ import { Link } from 'react-router-dom'
 import { ItemQtyEditor, SourceBadge, Stepper, toItems } from '../components/domain'
 import { PinPicker } from '../components/map/PinPicker'
 import { Badge, Button, Card, Dialog, Field, Input, Select, Textarea, cx, useToast } from '../components/ui'
+import { INDIA, useCity } from '../hooks/useCity'
 import { useSpeech } from '../hooks/useSpeech'
 import { useLang, useT } from '../i18n'
 import { api } from '../lib/api'
-import { DELHI, URGENCY_COLORS, haversineKm, itemLabel } from '../lib/format'
+import { URGENCY_COLORS, haversineKm, itemLabel } from '../lib/format'
 import type { DuplicateCandidate, Need, ParseResponse, Urgency } from '../lib/types'
 
 const EXAMPLES = [
@@ -20,6 +21,8 @@ const EXAMPLES = [
 interface Draft {
   people: number; children: number; elderly: number; items: Record<string, number>; urgency: Urgency
   location: string; lat: number; lon: number; contact: string
+  /** false until the pin is on a real spot (AI match, city, GPS or a drag) */
+  placed: boolean
 }
 
 export default function ReportPage() {
@@ -28,6 +31,7 @@ export default function ReportPage() {
   const toast = useToast()
   const qc = useQueryClient()
   const zones = useQuery({ queryKey: ['zones'], queryFn: () => api.zones() })
+  const at = useCity()
   const [text, setText] = useState('')
   const [interim, setInterim] = useState('')
   const [viaVoice, setViaVoice] = useState(false)
@@ -45,20 +49,22 @@ export default function ReportPage() {
     onSuccess: (r) => {
       setParsed(r)
       const x = r.extraction
-      const lat = r.suggested_lat ?? DELHI.lat, lon = r.suggested_lon ?? DELHI.lon
+      const known = r.suggested_lat != null && r.suggested_lon != null ? { lat: r.suggested_lat, lon: r.suggested_lon } : at.centre
+      const { lat, lon } = known ?? INDIA
       setDraft({
         people: Math.max(1, x.people_count), children: x.children_count, elderly: x.elderly_count,
         items: Object.fromEntries(x.items.map((i) => [i.item, i.qty])), urgency: x.urgency,
-        location: x.location_text || x.landmark_guess, lat, lon, contact: '',
+        location: x.location_text || x.landmark_guess, lat, lon, contact: '', placed: !!known,
       })
-      setCenter({ lat, lon })
+      setCenter(known ?? undefined)
     },
     onError: (e) => toast(e.message, 'error'),
   })
 
   const nearestZone = useMemo(() => {
     if (!draft || !zones.data) return null
-    return zones.data.zones.reduce((best, z) => (haversineKm(draft, z) < haversineKm(draft, best) ? z : best), zones.data.zones[0])
+    const z = zones.data.zones.reduce((best, z) => (haversineKm(draft, z) < haversineKm(draft, best) ? z : best), zones.data.zones[0])
+    return haversineKm(draft, z) <= 25 ? z : null // farther than this, the server starts a new zone
   }, [draft, zones.data])
 
   const body = (duplicate_of?: string) => ({
@@ -208,9 +214,12 @@ export default function ReportPage() {
 
           <div className="space-y-2">
             <h3 className="text-sm font-semibold" lang={lang}><MapPin className="mr-1 inline size-4 text-ember-600" aria-hidden />{t('where')}</h3>
-            <PinPicker lat={draft.lat} lon={draft.lon} center={center} onChange={(lat, lon) => setDraft((d) => d && { ...d, lat, lon })} />
+            <PinPicker lat={draft.lat} lon={draft.lon} center={center} zoom={draft.placed ? 14 : 5}
+              onChange={(lat, lon) => setDraft((d) => d && { ...d, lat, lon, placed: true })} />
             <p className="text-sm text-slate-600" lang={lang}>
-              {nearestZone && <>Zone: <b>{nearestZone.name}</b> · </>}{t('drag_pin')}
+              {!draft.placed ? <b className="text-ember-700">Tap the map or use your location to drop the pin on the spot. </b>
+                : nearestZone ? <>Zone: <b>{nearestZone.name}, {nearestZone.city}</b> · </> : <>New area — a zone will be created for it · </>}
+              {t('drag_pin')}
             </p>
             <Field label={t('location_words')} htmlFor="loc">
               <Input id="loc" value={draft.location} maxLength={200} onChange={(e) => setDraft({ ...draft, location: e.target.value })} />
@@ -222,7 +231,7 @@ export default function ReportPage() {
           </Field>
 
           <Button size="lg" className="w-full" onClick={() => check.mutate()} loading={check.isPending || create.isPending}
-            disabled={toItems(draft.items).length === 0}>{t('submit')}</Button>
+            disabled={toItems(draft.items).length === 0 || !draft.placed}>{t('submit')}</Button>
           {toItems(draft.items).length === 0 && <p className="text-center text-sm text-slate-500">Add at least one item.</p>}
         </Card>
       )}

@@ -1,7 +1,8 @@
 import L from 'leaflet'
 import { useEffect, useMemo, type ReactNode } from 'react'
 import { Circle, MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from 'react-leaflet'
-import { DELHI, URGENCY_COLORS, WVI_COLORS, itemLabel } from '../../lib/format'
+import { INDIA } from '../../hooks/useCity'
+import { URGENCY_COLORS, WVI_COLORS, itemLabel } from '../../lib/format'
 import type { Hub, Mission, Need, Zone } from '../../lib/types'
 import { ROUTE_COLORS } from '../domain'
 
@@ -36,17 +37,21 @@ export interface Layers { zones: boolean; needs: boolean; hubs: boolean; routes:
 
 export function CityMap({
   zones = [], needs = [], hubs = [], missions = [], layers = { zones: true, needs: true, hubs: true, routes: true },
-  className = 'h-[420px]', zoom = 11, children,
+  className = 'h-[420px]', fit = true, children,
 }: {
   zones?: Zone[]; needs?: Need[]; hubs?: Hub[]; missions?: Mission[]; layers?: Layers; className?: string
-  zoom?: number; children?: ReactNode
+  /** zoom to everything shown (a city, or all of India); pass false when a child sets the view */
+  fit?: boolean; children?: ReactNode
 }) {
   const missionColors = useMemo(() => new Map(missions.map((m, i) => [m.id, ROUTE_COLORS[i % ROUTE_COLORS.length]])), [missions])
   const active = missions.filter((m) => m.status !== 'completed')
+  const pts: [number, number][] = [...zones, ...hubs].map((p) => [p.lat, p.lon])
+  if (!pts.length) pts.push(...needs.map((n): [number, number] => [n.lat, n.lon]))
   return (
-    <div className={`isolate overflow-hidden rounded-2xl ring-1 ring-navy/10 ${className}`} role="region" aria-label="City map of Delhi relief zones">
-      <MapContainer center={[DELHI.lat, DELHI.lon]} zoom={zoom} scrollWheelZoom={false} className="h-full w-full">
+    <div className={`isolate overflow-hidden rounded-2xl ring-1 ring-navy/10 ${className}`} role="region" aria-label="Map of relief zones">
+      <MapContainer center={[INDIA.lat, INDIA.lon]} zoom={5} scrollWheelZoom={false} className="h-full w-full">
         <TileLayer url={TILE_URL} attribution={TILE_ATTR} />
+        {fit && <FitBounds points={pts} />}
         {layers.zones && zones.map((z) => (
           <Circle key={z.id} center={[z.lat, z.lon]} radius={350 + z.unsheltered_est * 1.1}
             pathOptions={{ color: WVI_COLORS[z.level ?? 'watch'], fillColor: WVI_COLORS[z.level ?? 'watch'], fillOpacity: 0.28, weight: z.surge ? 3 : 1.5, dashArray: z.surge ? '6 4' : undefined }}>

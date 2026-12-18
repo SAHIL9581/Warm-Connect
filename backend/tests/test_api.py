@@ -1,5 +1,5 @@
 import httpx
-from conftest import KEY
+from conftest import KEY, meteo_payload, points
 
 from app.ai import gemini
 from app.ai.schemas import ExtractedItem, NeedExtraction
@@ -14,7 +14,7 @@ def test_health_and_catalog(client):
 
 def test_zones_live_wvi(client, meteo):
     z = client.get("/api/zones").json()
-    assert z["weather_source"] == "live" and len(z["zones"]) == 18
+    assert z["weather_source"] == "live" and len(z["zones"]) == 31
     row = z["zones"][0]
     assert {"wvi", "level", "components", "drivers", "surge", "tonight_min_feels_c"} <= row.keys()
     assert row["tonight_min_feels_c"] <= 7  # payload is 3..7 °C
@@ -24,7 +24,7 @@ def test_weather_down_falls_back(client, meteo, store):
     meteo.mock(side_effect=httpx.ConnectError("down"))
     z = client.get("/api/zones?refresh=true").json()
     assert z["weather_source"] == "default" and z["zones"][0]["tonight_min_feels_c"] == 6.0
-    meteo.mock(return_value=httpx.Response(200, json=__import__("conftest").meteo_payload(18)))
+    meteo.mock(side_effect=lambda req: httpx.Response(200, json=meteo_payload(points(req))))
     client.get("/api/zones?refresh=true")
     meteo.mock(side_effect=httpx.ConnectError("down"))
     assert client.get("/api/zones?refresh=true").json()["weather_source"] == "cached"
@@ -135,7 +135,7 @@ def test_nightwatch_and_reset(client):
     assert client.get("/api/nightwatch/latest").json()["brief"]["headline"]
     audiences = {o["audience"] for o in client.get("/api/outbox").json()}
     assert {"coordinator", "volunteer"} <= audiences
-    assert client.post("/api/demo/reset", headers=KEY).json()["needs"] == 12
+    assert client.post("/api/demo/reset", headers=KEY).json()["needs"] == 17
 
 
 def test_bad_upload_key_rejected(client):
@@ -164,3 +164,42 @@ async def test_nightwatch_subscribes_coordinator_once(store, meteo, monkeypatch)
     await nightwatch.run_nightwatch(store)
     assert fake.subs == [("ops@example.org", ["coordinator"])]
     assert "coordinator" in fake.sent
+
+
+def _need(lat, lon, place="bus stand ke paas"):
+    return {"lat": lat, "lon": lon, "people_count": 4, "items": [{"item": "blanket", "qty": 4}],
+            "urgency": "high", "location_text": place}
+
+
+def test_report_anywhere_in_india_gets_a_zone(client):
+    a = client.post("/api/needs", json=_need(23.2599, 77.4126, "Bhopal station ke bahar")).json()  # no seed zone near
+    zones = {z["id"]: z for z in client.get("/api/zones").json()["zones"]}
+    assert a["zone_id"].startswith("za") and zones[a["zone_id"]]["name"] == "Bhopal station ke bahar"
+    assert zones[a["zone_id"]]["city"] == "Other areas" and zones[a["zone_id"]]["tonight_min_feels_c"] is not None
+    b = client.post("/api/needs", json=_need(23.27, 77.42)).json()  # ~1.5 km away: same zone
+    assert b["zone_id"] == a["zone_id"]
+    near_lko = client.post("/api/needs", json=_need(26.95, 81.05)).json()  # 30 km out of Lucknow
+    assert next(z for z in client.get("/api/zones").json()["zones"] if z["id"] == near_lko["zone_id"])["city"] == "Lucknow"
+    assert client.post("/api/needs", json=_need(51.5, -0.12)).status_code == 422  # outside India
+
+
+def test_allocation_stays_within_each_city(client):
+    from app.geo import MAX_HUB_KM, MAX_VOLUNTEER_KM, haversine_km
+
+    client.post("/api/needs", json=_need(23.2599, 77.4126))  # Bhopal: no hub within range
+    res = client.post("/api/allocations/run", json={"dry_run": True}).json()
+    vols = {v["id"]: v for v in client.get("/api/volunteers").json()}
+    hubs = {h["id"]: h for h in client.get("/api/hubs").json()}
+    assert {hubs[m["hub_id"]]["city"] for m in res["missions"]} >= {"Delhi", "Srinagar", "Lucknow", "Kolkata"}
+    for m in res["missions"]:
+        v = vols[m["volunteer_id"]]
+        assert haversine_km(v["lat"], v["lon"], m["hub_lat"], m["hub_lon"]) <= MAX_VOLUNTEER_KM
+        assert all(haversine_km(s["lat"], s["lon"], m["hub_lat"], m["hub_lon"]) <= MAX_HUB_KM for s in m["stops"])
+    assert any(u["reason"] == "no_hub_nearby" for u in res["unmet"])
+
+
+def test_generic_place_words_do_not_pick_another_city(client):
+    r = client.post("/api/needs/parse", json={"text": "Bhopal railway station ke bahar 5 log hain, kambal nahi hai"}).json()
+    assert r["suggested_zone"] is None and r["suggested_lat"] is None
+    r = client.post("/api/needs/parse", json={"text": "Charbagh station ke paas 4 log, kambal chahiye"}).json()
+    assert r["suggested_zone"]["id"] == "zlk1"

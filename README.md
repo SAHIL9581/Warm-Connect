@@ -26,7 +26,12 @@ WarmConnect works out where the cold will hurt most tonight. It turns a Hindi vo
    - writes the night brief;
    - emails coordinators and volunteers via SNS.
 6. **Dignity by design.** It never stores beneficiaries' names, faces or phone numbers. Delivery photos show items only, reporter contact is optional and masked, and public pages show zone names only.
-7. **It never goes dark.** Every external dependency has a visible fallback:
+7. **Works anywhere in India.**
+   - The demo covers 8 cities: Delhi, Srinagar, Chandigarh, Lucknow, Patna, Jaipur, Kolkata and Mumbai. Pick one, or "All India", in the header.
+   - A report from a place with no zone within 25 km (say, Bhopal) creates a new zone, with live weather and WVI from the next refresh.
+   - Allocation stays local: stock comes from a hub within 50 km, carried by a volunteer within 40 km of that hub.
+   - Requests outside India's bounding box are rejected.
+8. **It never goes dark.** Every external dependency has a visible fallback:
 
    | When this is missing | WarmConnect uses |
    |---|---|
@@ -77,7 +82,7 @@ plan.md     the build plan this project follows
 Requires Python 3.12 and Node 20+.
 
 ```bash
-# backend: http://localhost:8000 (auto-seeds a Delhi demo city in memory)
+# backend: http://localhost:8000 (auto-seeds an India-wide demo in memory)
 cd backend
 python3.12 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
@@ -88,6 +93,23 @@ uvicorn app.main:app --reload --app-dir src --port 8000
 cd frontend
 cp .env.example .env.local      # VITE_API_URL=http://localhost:8000
 npm install && npm run dev
+```
+
+On Windows (PowerShell), run each server in its own terminal:
+
+```powershell
+# terminal 1: backend
+cd backend
+py -3.12 -m venv .venv            # or, with uv: uv venv --python 3.12 .venv
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+copy .env.example .env
+.venv\Scripts\python -m uvicorn app.main:app --reload --app-dir src --port 8000
+
+# terminal 2: frontend
+cd frontend
+copy .env.example .env.local
+npm install
+npm run dev                       # open http://localhost:5173
 ```
 
 Checks:
@@ -101,7 +123,7 @@ The coordinator key for the demo is `winter-demo`, and the UI tells you so. It i
 
 ### Demo walkthrough (about 3 minutes)
 
-1. **Home.** Check tonight's feels-like temperature, the cold map coloured by WVI, and the zones most at risk.
+1. **Home.** With **All India** selected, see the coldest place tonight (Srinagar often goes below 0 °C) and the zones most at risk. Switch the header city to **Lucknow** or **Delhi** and the map, numbers and lists follow.
 2. **Reporter.** Tap the Hinglish example, then **Understand with AI**, then **Send request**. A duplicate warning appears; add to the existing request.
 3. **Donor.** Tap a "most needed" item, pledge, then **Mark received (hub staff)**. The ledger moves to *Received at hub*.
 4. **Coordinator.** Click **Run Night Watch now** to get the brief. Then go to **Allocate**, click **Preview allocation**, and **Dispatch**. Routes appear on the map, and the **Alerts** tab shows the emails that were sent.
@@ -151,12 +173,13 @@ The coordinator key for the demo is `winter-demo`, and the UI tells you so. It i
   ```
   A zone is flagged as a surge when it feels ≤ 5 °C, or when its WVI rose by 10 or more points since the last run.
 - **Duplicates.** A request is a possible duplicate when it is within 300 m, within 12 h, and has similar items (Jaccard ≥ 0.5) or a people count within ±2. Duplicates are held out of allocation until a coordinator reviews them.
+- **Cities.** Zones and hubs carry a `city` field. Adding a city means adding its zones, hub and volunteers to `backend/src/app/seed/india_seed.json`, or simply receiving reports there. The distance limits live in `backend/src/app/geo.py`.
 - **Map tiles.** OpenStreetMap standard tiles with a soft CSS desaturation; CARTO basemaps now require an API key.
 - **Prompt-injection guard.** Gemini output is schema-constrained, then validated and clamped server-side. The prompts tell the model never to follow instructions inside user text.
 
 ## Data and credits
 
-The demo data is illustrative. Zone estimates are not official figures, and the hubs, volunteers and donors are fictional. For real use, replace them with DUSIB, census or NGO survey data.
+The demo data is illustrative. Zone estimates are not official figures, and the hubs, volunteers and donors are fictional. For real use, replace them with census, state shelter-board or NGO survey data.
 
 Weather comes from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Map data is © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. The AI is Google Gemini. Libraries: FastAPI, Pydantic, Mangum, boto3, React, Vite, Tailwind CSS, TanStack Query, Leaflet/react-leaflet, Recharts and lucide-react.
 

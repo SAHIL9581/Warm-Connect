@@ -6,6 +6,7 @@ import { AllocationPreview, MissionCard, NeedCard, NightBriefCard, StatusChip, U
 import { onKeyError, useCoordinatorKeyPrompt } from '../components/layout/AppShell'
 import { CityMap, WviLegend, type Layers } from '../components/map/CityMap'
 import { Badge, Button, Card, EmptyState, ErrorState, Select, Skeleton, cx, useToast } from '../components/ui'
+import { useCity } from '../hooks/useCity'
 import { api } from '../lib/api'
 import { ITEM_IDS, ITEM_LABELS, WVI_COLORS, dateTimeIST, itemLabel, timeIST } from '../lib/format'
 import type { AllocationResult, Urgency } from '../lib/types'
@@ -54,13 +55,15 @@ export default function CoordinatorPage() {
   })
   const merge = useMutation({ mutationFn: (a: { id: string; target: string }) => api.mergeNeed(a.id, a.target), onSuccess: () => { refreshAll(); toast('Merged into the original request.') }, onError: fail })
 
-  const allNeeds = needs.data ?? []
+  const at = useCity()
+  const allNeeds = (needs.data ?? []).filter(at.need)
   const activeNeeds = allNeeds.filter((n) => ['open', 'assigned', 'partially_fulfilled'].includes(n.status))
   const shownNeeds = needFilter === 'all' ? allNeeds : needFilter === 'duplicates' ? activeNeeds.filter((n) => n.duplicate_of) : activeNeeds
-  const activeMissions = (missions.data ?? []).filter((m) => m.status !== 'completed')
-  const mapMissions = preview?.missions ?? activeMissions
-  const z = zones.data?.zones ?? []
-  const sortedZones = useMemo(() => [...(zones.data?.zones ?? [])].sort((a, b) => b.wvi - a.wvi), [zones.data])
+  const activeMissions = (missions.data ?? []).filter((m) => m.status !== 'completed' && at.byHub(m))
+  const mapMissions = (preview?.missions ?? activeMissions).filter(at.byHub)
+  const z = useMemo(() => (zones.data?.zones ?? []).filter(at.zone), [zones.data, at])
+  const hubsIn = (hubs.data ?? []).filter(at.hub)
+  const sortedZones = useMemo(() => [...z].sort((a, b) => b.wvi - a.wvi), [z])
   const dupCount = activeNeeds.filter((n) => n.duplicate_of).length
 
   return (
@@ -68,7 +71,7 @@ export default function CoordinatorPage() {
       <header className="flex flex-wrap items-center gap-3 rounded-2xl bg-navy px-5 py-4 text-white">
         <MoonStar className="size-7 text-ember-200" aria-hidden />
         <div className="mr-auto">
-          <h1 className="font-display text-2xl font-semibold">Night operations centre</h1>
+          <h1 className="font-display text-2xl font-semibold">Night operations centre <span className="text-ember-200">· {at.label}</span></h1>
           <p className="text-sm text-slate-300">Live every 15 s · {zones.data ? `forecast ${zones.data.weather_source} · updated ${timeIST(zones.data.generated_at)} IST` : 'loading…'}</p>
         </div>
         <div className="flex gap-4 text-center text-sm">
@@ -89,7 +92,7 @@ export default function CoordinatorPage() {
               </button>
             ))}
           </div>
-          <CityMap zones={z} needs={activeNeeds.filter((n) => !n.duplicate_of)} hubs={hubs.data ?? []} missions={mapMissions} layers={layers} className="h-[60vh] min-h-[420px]" />
+          <CityMap zones={z} needs={activeNeeds.filter((n) => !n.duplicate_of)} hubs={hubsIn} missions={mapMissions} layers={layers} className="h-[60vh] min-h-[420px]" />
           <WviLegend />
         </div>
 
@@ -160,7 +163,7 @@ export default function CoordinatorPage() {
               </Card>
               {preview && (preview.missions.length === 0
                 ? <EmptyState title="Nothing to dispatch">{preview.unmet.length ? 'Stock or volunteers are short — see unmet below.' : 'All requests are covered or in transit.'}</EmptyState>
-                : <Card className="p-4 sm:p-5"><h3 className="mb-3 font-semibold">Proposal (not yet sent)</h3><AllocationPreview result={preview} /></Card>)}
+                : <Card className="p-4 sm:p-5"><h3 className="mb-3 font-semibold">Proposal (not yet sent){at.city && <span className="font-normal text-slate-500"> · covers all cities; map shows {at.city}</span>}</h3><AllocationPreview result={preview} /></Card>)}
               <h3 className="pt-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Missions out tonight</h3>
               {activeMissions.length === 0 ? <EmptyState title="No missions out" icon={<Truck className="size-7 text-slate-400" />} /> :
                 activeMissions.map((m) => <MissionCard key={m.id} m={m} to={`/mission/${m.id}`} />)}
@@ -169,7 +172,7 @@ export default function CoordinatorPage() {
 
           {tab === 'hubs' && (
             <div className="space-y-3">
-              {(hubs.data ?? []).map((h) => (
+              {hubsIn.map((h) => (
                 <Card key={h.id} className="p-4">
                   <p className="font-semibold">{h.name}</p>
                   <p className="text-xs text-slate-500">{h.address} · {h.open_hours}</p>
@@ -185,7 +188,7 @@ export default function CoordinatorPage() {
                 </Card>
               ))}
               <h3 className="pt-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Pledges</h3>
-              {(pledges.data ?? []).map((p) => (
+              {(pledges.data ?? []).filter(at.byHub).map((p) => (
                 <Card key={p.id} className="flex flex-wrap items-center gap-3 p-3">
                   <div className="min-w-0 flex-1">
                     <Link to={`/pledge/${p.id}`} className="font-semibold hover:underline">{p.donor_display_name}</Link>

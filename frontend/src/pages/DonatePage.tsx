@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { ItemQtyEditor, toItems } from '../components/domain'
 import { CityMap } from '../components/map/CityMap'
 import { Button, Card, ErrorState, Field, Input, Skeleton, cx, useToast } from '../components/ui'
+import { useCity } from '../hooks/useCity'
 import { api } from '../lib/api'
 import { ITEM_IDS, ITEM_LABELS, haversineKm, itemLabel } from '../lib/format'
 
@@ -18,24 +19,26 @@ export default function DonatePage() {
   const [items, setItems] = useState<Record<string, number>>({ blanket: 10 })
   const [hubId, setHubId] = useState<string | null>(null)
   const [me, setMe] = useState<{ lat: number; lon: number } | null>(null)
+  const at = useCity()
+  const hubsIn = useMemo(() => (hubs.data ?? []).filter(at.hub), [hubs.data, at])
 
   // what's short tonight: open demand minus stock across all hubs
   const gaps = useMemo(() => {
     const demand: Record<string, number> = {}
     for (const n of needs.data ?? []) {
-      if (n.duplicate_of) continue
+      if (n.duplicate_of || !at.need(n)) continue
       for (const i of n.items) demand[i.item] = (demand[i.item] ?? 0) + i.qty - i.qty_fulfilled
     }
     const stock: Record<string, number> = {}
-    for (const h of hubs.data ?? []) for (const [k, v] of Object.entries(h.stock)) stock[k] = (stock[k] ?? 0) + v
+    for (const h of hubsIn) for (const [k, v] of Object.entries(h.stock)) stock[k] = (stock[k] ?? 0) + v
     return ITEM_IDS.map((id) => ({ id, demand: demand[id] ?? 0, stock: stock[id] ?? 0, gap: (demand[id] ?? 0) - (stock[id] ?? 0) }))
       .filter((g) => g.demand > 0).sort((a, b) => b.gap - a.gap || b.demand - a.demand)
-  }, [needs.data, hubs.data])
+  }, [needs.data, hubsIn, at])
 
   const sortedHubs = useMemo(() => {
-    const list = hubs.data ?? []
+    const list = hubsIn
     return me ? [...list].sort((a, b) => haversineKm(me, a) - haversineKm(me, b)) : list
-  }, [hubs.data, me])
+  }, [hubsIn, me])
   const selected = hubId ?? sortedHubs[0]?.id
 
   const locate = () => navigator.geolocation?.getCurrentPosition(
@@ -103,7 +106,7 @@ export default function DonatePage() {
       <aside className="space-y-4">
         <Card className="p-4">
           <h2 className="flex items-center gap-2 font-display text-lg font-semibold"><TrendingDown className="size-5 text-red-600" aria-hidden />What's needed most tonight</h2>
-          <p className="mb-3 text-xs text-slate-500">Open requests minus stock at all hubs</p>
+          <p className="mb-3 text-xs text-slate-500">Open requests minus stock at hubs in {at.label}</p>
           {needs.isLoading ? <Skeleton className="h-40" /> : (
             <ul className="space-y-2">
               {gaps.slice(0, 6).map((g) => (
@@ -125,7 +128,7 @@ export default function DonatePage() {
           )}
           <p className="mt-2 text-xs text-slate-500">Tap an item to add it to your pledge.</p>
         </Card>
-        <CityMap hubs={hubs.data ?? []} className="h-64" zoom={10} layers={{ zones: false, needs: false, hubs: true, routes: false }} />
+        <CityMap hubs={hubsIn} className="h-64" layers={{ zones: false, needs: false, hubs: true, routes: false }} />
       </aside>
     </div>
   )

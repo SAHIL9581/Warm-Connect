@@ -166,7 +166,7 @@ export default function MissionPage() {
         <a href={navUrl(m.hub_lat, m.hub_lon)} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ember-700"><Navigation className="size-4" aria-hidden />{t('navigate')} → hub</a>
       </Card>
 
-      <CityMap className="h-72" layers={{ zones: false, needs: false, hubs: false, routes: false }}>
+      <CityMap className="h-72" fit={false} layers={{ zones: false, needs: false, hubs: false, routes: false }}>
         <FitBounds points={pts} />
         <Polyline positions={pts} pathOptions={{ color: '#ea580c', weight: 4 }} />
         <Marker position={[m.hub_lat, m.hub_lon]} icon={hubIcon} />

@@ -49,7 +49,7 @@ def _validate(x: NeedExtraction) -> NeedExtraction:
 async def parse_need(store: Store, text: str, source: str) -> dict:
     text = clean_text(text)
     zones = repo.zones(store)
-    zone_list = "\n".join(f"{z.id}: {z.name} — {', '.join(z.landmarks)}" for z in zones)
+    zone_list = "\n".join(f"{z.id}: {z.name}, {z.city} — {', '.join(z.landmarks)}" for z in zones)
     prompt = EXTRACT_USER.format(zones=zone_list, text=text.replace('"""', '"'),
                                  source="voice (speech-to-text, may contain errors)" if source == "voice" else "typed")
     result = await gemini.generate(EXTRACT_SYSTEM, prompt, NeedExtraction, 0.2, store)
@@ -89,7 +89,7 @@ def brief_context(store: Store, snapshot: dict) -> dict:
             vols[v.vehicle] += 1
     rows = sorted(snapshot["zones"], key=lambda r: -r["wvi"])
     return {
-        "zones": [{"id": r["zone_id"], "name": zones[r["zone_id"]].name, "wvi": r["wvi"], "level": r["level"],
+        "zones": [{"id": r["zone_id"], "name": ", ".join(filter(None, [zones[r["zone_id"]].name, zones[r["zone_id"]].city])), "wvi": r["wvi"], "level": r["level"],
                    "feels": r["tonight_min_feels_c"], "surge": r["surge"], "open_people": r["open_people"],
                    "open_items": dict(open_items[r["zone_id"]])} for r in rows if r["zone_id"] in zones],
         "demand": dict(demand), "stock": dict(stock), "volunteers": dict(vols),

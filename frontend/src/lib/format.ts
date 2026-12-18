@@ -45,4 +45,3 @@ export function haversineKm(a: { lat: number; lon: number }, b: { lat: number; l
 
 export const pct = (x: number | null | undefined) => (x == null ? '—' : `${Math.round(x * 100)}%`)
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
-export const DELHI = { lat: 28.635, lon: 77.2 }

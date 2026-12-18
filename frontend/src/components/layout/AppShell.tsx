@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Cloud, Database, HandHeart, Info, Megaphone, RotateCcw, Sparkles, Truck, Users } from 'lucide-react'
+import { Cloud, Database, HandHeart, Info, MapPin, Megaphone, RotateCcw, Sparkles, Truck, Users } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useCity } from '../../hooks/useCity'
 import { useLang } from '../../i18n'
 import { api, coordinatorKey } from '../../lib/api'
 import { Logo } from '../domain'
@@ -32,6 +33,21 @@ function RoleSwitcher() {
   )
 }
 
+function CityPicker() {
+  const { city, setCity, cities } = useCity()
+  return (
+    <label className="relative flex items-center">
+      <span className="sr-only">City</span>
+      <MapPin className="pointer-events-none absolute left-2.5 size-4 text-ember-700" aria-hidden />
+      <select value={city} onChange={(e) => setCity(e.target.value)}
+        className="min-h-10 max-w-40 appearance-none rounded-xl bg-navy/5 py-1 pl-8 pr-3 text-sm font-semibold text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-ember-500">
+        <option value="">All India</option>
+        {cities.map((c) => <option key={c} value={c}>{c}</option>)}
+      </select>
+    </label>
+  )
+}
+
 function NavBar() {
   const { lang, setLang } = useLang()
   const link = ({ isActive }: { isActive: boolean }) =>
@@ -47,6 +63,7 @@ function NavBar() {
         <div className="ml-auto flex items-center gap-1">
           <NavLink to="/impact" className={link}>Impact</NavLink>
           <NavLink to="/how-it-works" className={link}>How it works</NavLink>
+          <CityPicker />
           <div className="flex rounded-xl bg-navy/5 p-1" role="group" aria-label="Language">
             {(['en', 'hi'] as const).map((l) => (
               <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
@@ -105,7 +122,7 @@ function DemoBanner() {
     <div className="bg-navy text-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-1.5 text-xs">
         <Info className="size-3.5 shrink-0 text-ember-200" aria-hidden />
-        <span><b>Demo city: Delhi</b> · illustrative data — hubs, volunteers and donors are fictional</span>
+        <span><b>Demo data · 8 Indian cities</b> · illustrative — hubs, volunteers and donors are fictional. Reports from anywhere in India work.</span>
         <button onClick={() => ensure(() => reset.mutate())} disabled={reset.isPending}
           className="ml-auto inline-flex min-h-7 items-center gap-1 rounded-md px-2 font-semibold text-ember-200 hover:bg-white/10">
           <RotateCcw className={cx('size-3.5', reset.isPending && 'animate-spin')} aria-hidden />Reset demo

@@ -72,7 +72,8 @@ async def fetch_tonight(store: Store, zones, force: bool = False) -> tuple[dict[
         return result, "live"
     except Exception as e:  # network, HTTP, shape errors: fall back, never crash
         log.warning("open-meteo failed: %s", e)
-        if cached and set(cached["zones"]) >= {z.id for z in zones}:
-            return cached["zones"], "cached"
-        return {z.id: {"tonight_min_feels_c": DEFAULT_FEELS_C, "tonight_min_temp_c": DEFAULT_FEELS_C,
-                       "max_wind_kmh": 0.0} for z in zones}, "default"
+        default = {"tonight_min_feels_c": DEFAULT_FEELS_C, "tonight_min_temp_c": DEFAULT_FEELS_C, "max_wind_kmh": 0.0}
+        known = cached["zones"] if cached else {}
+        if known:  # a zone added since the last fetch gets the default; the rest keep cached values
+            return {z.id: known.get(z.id, default) for z in zones}, "cached"
+        return {z.id: default for z in zones}, "default"

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { KpiTile, WviBadge } from '../components/domain'
 import { CityMap, WviLegend } from '../components/map/CityMap'
 import { Card, ErrorState, Skeleton } from '../components/ui'
+import { useCity } from '../hooks/useCity'
 import { api } from '../lib/api'
 
 const ROLE_CARDS = [
@@ -21,13 +22,15 @@ export default function HomePage() {
   const impact = useQuery({ queryKey: ['impact'], queryFn: api.impact })
   const missions = useQuery({ queryKey: ['missions'], queryFn: () => api.missions() })
 
-  const z = zones.data?.zones ?? []
-  const open = (needs.data ?? []).filter((n) => !n.duplicate_of)
+  const at = useCity()
+  const z = (zones.data?.zones ?? []).filter(at.zone)
+  const hubsIn = (hubs.data ?? []).filter(at.hub)
+  const open = (needs.data ?? []).filter((n) => !n.duplicate_of && at.need(n))
   const coldest = z.length ? Math.min(...z.map((x) => x.tonight_min_feels_c)) : null
   const people = open.reduce((s, n) => s + n.people_count, 0)
-  const blankets = (hubs.data ?? []).reduce((s, h) => s + (h.stock.blanket ?? 0) + (h.stock.quilt ?? 0), 0)
+  const blankets = hubsIn.reduce((s, h) => s + (h.stock.blanket ?? 0) + (h.stock.quilt ?? 0), 0)
   const busy = new Set((missions.data ?? []).filter((m) => ['assigned', 'accepted', 'in_progress'].includes(m.status)).map((m) => m.volunteer_id))
-  const free = (vols.data ?? []).filter((v) => v.active && !busy.has(v.id)).length
+  const free = (vols.data ?? []).filter((v) => v.active && !busy.has(v.id) && at.volunteer(v)).length
   const top = [...z].sort((a, b) => b.wvi - a.wvi).slice(0, 5)
 
   return (
@@ -35,11 +38,11 @@ export default function HomePage() {
       <section className="grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
         <div>
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-ember-100 px-3 py-1 text-sm font-semibold text-ember-800">
-            <Thermometer className="size-4" aria-hidden />Tonight in Delhi · {zones.data?.weather_source === 'live' ? 'live forecast' : zones.data ? 'forecast unavailable — estimate' : 'loading forecast'}
+            <Thermometer className="size-4" aria-hidden />Tonight in {at.label} · {zones.data?.weather_source === 'live' ? 'live forecast' : zones.data ? 'forecast unavailable — estimate' : 'loading forecast'}
           </p>
           {zones.isLoading || needs.isLoading ? <Skeleton className="h-28 w-full" /> : (
             <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">
-              Tonight in Delhi: feels like <span className="whitespace-nowrap text-ember-600">{coldest?.toFixed(0)} °C</span>.{' '}
+              Tonight in {at.label}: {at.city ? 'feels like' : 'down to'} <span className="whitespace-nowrap text-ember-600">{coldest?.toFixed(0)} °C</span>.{' '}
               <span className="whitespace-nowrap">{people} people</span> still need help.
             </h1>
           )}
@@ -63,7 +66,7 @@ export default function HomePage() {
       <section className="grid gap-4 lg:grid-cols-[1fr_320px]">
         <div className="space-y-2">
           {zones.isError ? <ErrorState error={zones.error} retry={zones.refetch} /> :
-            <CityMap zones={z} needs={open} hubs={hubs.data ?? []} className="h-[440px]" />}
+            <CityMap zones={z} needs={open} hubs={hubsIn} className="h-[440px]" />}
           <WviLegend />
         </div>
         <Card className="p-4">
@@ -75,7 +78,7 @@ export default function HomePage() {
               <li key={zone.id} className="flex items-start gap-3">
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-navy text-xs font-bold text-white">{i + 1}</span>
                 <div className="min-w-0">
-                  <p className="font-semibold leading-tight">{zone.name}</p>
+                  <p className="font-semibold leading-tight">{zone.name}{!at.city && <span className="font-normal text-slate-500"> · {zone.city}</span>}</p>
                   <WviBadge wvi={zone.wvi} level={zone.level} surge={zone.surge} />
                   <p className="mt-0.5 text-xs text-slate-500">{zone.drivers.slice(0, 2).join(' · ')}</p>
                 </div>

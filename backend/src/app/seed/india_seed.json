@@ -1,0 +1,1505 @@
+{
+  "disclaimer": "Demo data across 8 Indian cities. Zone estimates are illustrative, not official figures. Replace with census / shelter-board / NGO survey data for real use. Hubs, volunteers and donors are fictional.",
+  "zones": [
+    {
+      "id": "z01",
+      "name": "Kashmere Gate ISBT",
+      "lat": 28.6677,
+      "lon": 77.228,
+      "radius_km": 1.2,
+      "landmarks": [
+        "Kashmere Gate",
+        "Kashmiri Gate",
+        "कश्मीरी गेट",
+        "ISBT flyover"
+      ],
+      "unsheltered_est": 820,
+      "shelter_capacity": 180,
+      "elderly_child_share": 0.28,
+      "notes": "Bus terminal and flyover underpasses.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z02",
+      "name": "Yamuna Pushta",
+      "lat": 28.656,
+      "lon": 77.248,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Yamuna Pushta",
+        "Pushta",
+        "यमुना पुश्ता",
+        "Yamuna Bazaar"
+      ],
+      "unsheltered_est": 900,
+      "shelter_capacity": 260,
+      "elderly_child_share": 0.32,
+      "notes": "Riverbank settlements, very exposed to wind.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z03",
+      "name": "Old Delhi Railway Station",
+      "lat": 28.661,
+      "lon": 77.227,
+      "radius_km": 0.9,
+      "landmarks": [
+        "Old Delhi station",
+        "Purani Dilli station",
+        "पुरानी दिल्ली स्टेशन",
+        "Delhi Junction"
+      ],
+      "unsheltered_est": 450,
+      "shelter_capacity": 90,
+      "elderly_child_share": 0.22,
+      "notes": "Platform-side and parking areas.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z04",
+      "name": "Chandni Chowk",
+      "lat": 28.6506,
+      "lon": 77.2303,
+      "radius_km": 1.0,
+      "landmarks": [
+        "Chandni Chowk",
+        "चांदनी चौक",
+        "Jama Masjid",
+        "Fatehpuri"
+      ],
+      "unsheltered_est": 380,
+      "shelter_capacity": 120,
+      "elderly_child_share": 0.25,
+      "notes": "Market pavements, porters and rickshaw pullers.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z05",
+      "name": "New Delhi Rly Stn / Paharganj",
+      "lat": 28.643,
+      "lon": 77.219,
+      "radius_km": 1.1,
+      "landmarks": [
+        "New Delhi station",
+        "NDLS",
+        "Paharganj",
+        "पहाड़गंज"
+      ],
+      "unsheltered_est": 520,
+      "shelter_capacity": 150,
+      "elderly_child_share": 0.2,
+      "notes": "Station forecourt and Ajmeri Gate side.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z06",
+      "name": "Nizamuddin",
+      "lat": 28.588,
+      "lon": 77.25,
+      "radius_km": 1.0,
+      "landmarks": [
+        "Nizamuddin",
+        "निज़ामुद्दीन",
+        "Nizamuddin Dargah",
+        "Nizamuddin station"
+      ],
+      "unsheltered_est": 340,
+      "shelter_capacity": 140,
+      "elderly_child_share": 0.3,
+      "notes": "Dargah lanes and station approach.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z07",
+      "name": "Sarai Kale Khan",
+      "lat": 28.589,
+      "lon": 77.257,
+      "radius_km": 1.0,
+      "landmarks": [
+        "Sarai Kale Khan",
+        "सराय काले खां",
+        "Sarai Kale Khan ISBT",
+        "Ring Road flyover"
+      ],
+      "unsheltered_est": 260,
+      "shelter_capacity": 60,
+      "elderly_child_share": 0.24,
+      "notes": "Bus terminal and Ring Road edges.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z08",
+      "name": "AIIMS / Safdarjung",
+      "lat": 28.5672,
+      "lon": 77.21,
+      "radius_km": 0.9,
+      "landmarks": [
+        "AIIMS",
+        "एम्स",
+        "Safdarjung hospital",
+        "Safdarjung"
+      ],
+      "unsheltered_est": 610,
+      "shelter_capacity": 220,
+      "elderly_child_share": 0.45,
+      "notes": "Patients' families sleeping outside hospitals; many elderly.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z09",
+      "name": "Anand Vihar ISBT",
+      "lat": 28.6469,
+      "lon": 77.3159,
+      "radius_km": 1.2,
+      "landmarks": [
+        "Anand Vihar",
+        "आनंद विहार",
+        "Anand Vihar bus adda",
+        "Anand Vihar terminal"
+      ],
+      "unsheltered_est": 430,
+      "shelter_capacity": 100,
+      "elderly_child_share": 0.27,
+      "notes": "Migrant workers in transit.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z10",
+      "name": "Seelampur",
+      "lat": 28.67,
+      "lon": 77.27,
+      "radius_km": 1.0,
+      "landmarks": [
+        "Seelampur",
+        "सीलमपुर",
+        "Seelampur metro",
+        "Welcome"
+      ],
+      "unsheltered_est": 180,
+      "shelter_capacity": 40,
+      "elderly_child_share": 0.35,
+      "notes": "Dense lanes; families in makeshift shelters.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z11",
+      "name": "Shahdara",
+      "lat": 28.673,
+      "lon": 77.289,
+      "radius_km": 1.1,
+      "landmarks": [
+        "Shahdara",
+        "शाहदरा",
+        "Shahdara flyover",
+        "GTB hospital road"
+      ],
+      "unsheltered_est": 220,
+      "shelter_capacity": 80,
+      "elderly_child_share": 0.3,
+      "notes": "Flyover and market areas.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z12",
+      "name": "Jahangirpuri",
+      "lat": 28.726,
+      "lon": 77.166,
+      "radius_km": 1.3,
+      "landmarks": [
+        "Jahangirpuri",
+        "जहांगीरपुरी",
+        "Azadpur mandi",
+        "Azadpur"
+      ],
+      "unsheltered_est": 300,
+      "shelter_capacity": 70,
+      "elderly_child_share": 0.33,
+      "notes": "Mandi workers and waste pickers.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z13",
+      "name": "Mangolpuri",
+      "lat": 28.693,
+      "lon": 77.082,
+      "radius_km": 1.2,
+      "landmarks": [
+        "Mangolpuri",
+        "मंगोलपुरी",
+        "Mangolpuri industrial area"
+      ],
+      "unsheltered_est": 140,
+      "shelter_capacity": 40,
+      "elderly_child_share": 0.3,
+      "notes": "Industrial workers.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z14",
+      "name": "Bawana",
+      "lat": 28.798,
+      "lon": 77.042,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Bawana",
+        "बवाना",
+        "Bawana industrial area"
+      ],
+      "unsheltered_est": 90,
+      "shelter_capacity": 0,
+      "elderly_child_share": 0.38,
+      "notes": "Resettlement colony edges, no night shelter.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z15",
+      "name": "Dwarka Mor",
+      "lat": 28.619,
+      "lon": 77.033,
+      "radius_km": 1.0,
+      "landmarks": [
+        "Dwarka Mor",
+        "द्वारका मोड़",
+        "Dwarka Mor metro",
+        "Uttam Nagar"
+      ],
+      "unsheltered_est": 160,
+      "shelter_capacity": 50,
+      "elderly_child_share": 0.2,
+      "notes": "Metro pillars and labour chowk.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z16",
+      "name": "Kapashera",
+      "lat": 28.523,
+      "lon": 77.085,
+      "radius_km": 1.0,
+      "landmarks": [
+        "Kapashera",
+        "कापसहेड़ा",
+        "Kapashera border"
+      ],
+      "unsheltered_est": 120,
+      "shelter_capacity": 20,
+      "elderly_child_share": 0.18,
+      "notes": "Migrant worker rooms and border chowk.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z17",
+      "name": "Okhla",
+      "lat": 28.53,
+      "lon": 77.29,
+      "radius_km": 1.3,
+      "landmarks": [
+        "Okhla",
+        "ओखला",
+        "Okhla mandi",
+        "Okhla phase 1"
+      ],
+      "unsheltered_est": 260,
+      "shelter_capacity": 60,
+      "elderly_child_share": 0.26,
+      "notes": "Mandi and industrial area.",
+      "city": "Delhi"
+    },
+    {
+      "id": "z18",
+      "name": "Govindpuri / Kalkaji",
+      "lat": 28.537,
+      "lon": 77.259,
+      "radius_km": 0.8,
+      "landmarks": [
+        "Govindpuri",
+        "गोविंदपुरी",
+        "Kalkaji",
+        "Kalkaji mandir"
+      ],
+      "unsheltered_est": 210,
+      "shelter_capacity": 90,
+      "elderly_child_share": 0.34,
+      "notes": "Temple surroundings and footpaths.",
+      "city": "Delhi"
+    },
+    {
+      "id": "zsr1",
+      "name": "Lal Chowk",
+      "city": "Srinagar",
+      "lat": 34.07,
+      "lon": 74.809,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Lal Chowk",
+        "Clock Tower",
+        "लाल चौक"
+      ],
+      "unsheltered_est": 260,
+      "shelter_capacity": 60,
+      "elderly_child_share": 0.3,
+      "notes": "Market square; night labourers and pavement sleepers."
+    },
+    {
+      "id": "zsr2",
+      "name": "Batamaloo Bus Stand",
+      "city": "Srinagar",
+      "lat": 34.0722,
+      "lon": 74.7905,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Batamaloo",
+        "Srinagar bus stand",
+        "बटमालू"
+      ],
+      "unsheltered_est": 180,
+      "shelter_capacity": 20,
+      "elderly_child_share": 0.25,
+      "notes": "Bus stand and transit sleepers."
+    },
+    {
+      "id": "zch1",
+      "name": "PGIMER, Sector 12",
+      "city": "Chandigarh",
+      "lat": 30.765,
+      "lon": 76.775,
+      "radius_km": 1.5,
+      "landmarks": [
+        "PGI",
+        "PGIMER",
+        "Sector 12",
+        "पीजीआई"
+      ],
+      "unsheltered_est": 340,
+      "shelter_capacity": 120,
+      "elderly_child_share": 0.35,
+      "notes": "Patients' families sleep outside the hospital."
+    },
+    {
+      "id": "zch2",
+      "name": "ISBT Sector 43",
+      "city": "Chandigarh",
+      "lat": 30.7215,
+      "lon": 76.751,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Sector 43",
+        "ISBT 43",
+        "Chandigarh bus stand"
+      ],
+      "unsheltered_est": 150,
+      "shelter_capacity": 40,
+      "elderly_child_share": 0.2,
+      "notes": "Inter-state bus terminal."
+    },
+    {
+      "id": "zlk1",
+      "name": "Charbagh Railway Station",
+      "city": "Lucknow",
+      "lat": 26.832,
+      "lon": 80.923,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Charbagh",
+        "Lucknow station",
+        "चारबाग"
+      ],
+      "unsheltered_est": 520,
+      "shelter_capacity": 110,
+      "elderly_child_share": 0.28,
+      "notes": "Station forecourt and footbridges."
+    },
+    {
+      "id": "zlk2",
+      "name": "KGMU / Chowk",
+      "city": "Lucknow",
+      "lat": 26.869,
+      "lon": 80.916,
+      "radius_km": 1.5,
+      "landmarks": [
+        "KGMU",
+        "Medical College",
+        "Chowk"
+      ],
+      "unsheltered_est": 300,
+      "shelter_capacity": 90,
+      "elderly_child_share": 0.33,
+      "notes": "Hospital attendants and old-city lanes."
+    },
+    {
+      "id": "zpt1",
+      "name": "Patna Junction",
+      "city": "Patna",
+      "lat": 25.603,
+      "lon": 85.137,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Patna Junction",
+        "Patna station",
+        "पटना जंक्शन"
+      ],
+      "unsheltered_est": 480,
+      "shelter_capacity": 80,
+      "elderly_child_share": 0.3,
+      "notes": "Station area and Mahavir Mandir side."
+    },
+    {
+      "id": "zpt2",
+      "name": "PMCH / Gandhi Maidan",
+      "city": "Patna",
+      "lat": 25.62,
+      "lon": 85.15,
+      "radius_km": 1.5,
+      "landmarks": [
+        "PMCH",
+        "Gandhi Maidan",
+        "गांधी मैदान"
+      ],
+      "unsheltered_est": 280,
+      "shelter_capacity": 70,
+      "elderly_child_share": 0.34,
+      "notes": "Hospital attendants and the maidan edge."
+    },
+    {
+      "id": "zjp1",
+      "name": "Jaipur Junction",
+      "city": "Jaipur",
+      "lat": 26.9196,
+      "lon": 75.7878,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Jaipur Junction",
+        "Jaipur station",
+        "जयपुर जंक्शन"
+      ],
+      "unsheltered_est": 300,
+      "shelter_capacity": 90,
+      "elderly_child_share": 0.25,
+      "notes": "Station and Sindhi Camp bus stand."
+    },
+    {
+      "id": "zjp2",
+      "name": "SMS Hospital",
+      "city": "Jaipur",
+      "lat": 26.904,
+      "lon": 75.813,
+      "radius_km": 1.5,
+      "landmarks": [
+        "SMS Hospital",
+        "Sawai Man Singh"
+      ],
+      "unsheltered_est": 220,
+      "shelter_capacity": 60,
+      "elderly_child_share": 0.32,
+      "notes": "Hospital attendants."
+    },
+    {
+      "id": "zkl1",
+      "name": "Sealdah Station",
+      "city": "Kolkata",
+      "lat": 22.5675,
+      "lon": 88.37,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Sealdah",
+        "শিয়ালদহ"
+      ],
+      "unsheltered_est": 520,
+      "shelter_capacity": 140,
+      "elderly_child_share": 0.27,
+      "notes": "Station and flyover underpasses."
+    },
+    {
+      "id": "zkl2",
+      "name": "Howrah Station",
+      "city": "Kolkata",
+      "lat": 22.583,
+      "lon": 88.343,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Howrah",
+        "হাওড়া"
+      ],
+      "unsheltered_est": 600,
+      "shelter_capacity": 160,
+      "elderly_child_share": 0.26,
+      "notes": "Station and riverside ghats."
+    },
+    {
+      "id": "zmb1",
+      "name": "Dadar Station",
+      "city": "Mumbai",
+      "lat": 19.018,
+      "lon": 72.844,
+      "radius_km": 1.5,
+      "landmarks": [
+        "Dadar",
+        "दादर"
+      ],
+      "unsheltered_est": 450,
+      "shelter_capacity": 120,
+      "elderly_child_share": 0.22,
+      "notes": "Mild winters; rain and wind exposure more than cold."
+    }
+  ],
+  "hubs": [
+    {
+      "id": "h1",
+      "name": "Central Hub — Daryaganj",
+      "lat": 28.644,
+      "lon": 77.24,
+      "address": "Near Golcha cinema, Daryaganj (fictional hub)",
+      "open_hours": "10:00–23:00",
+      "stock": {
+        "blanket": 140,
+        "quilt": 50,
+        "jacket": 70,
+        "thermal": 40,
+        "warm_kit": 90,
+        "child_kit": 35,
+        "hot_meal": 90,
+        "tarpaulin": 18
+      },
+      "city": "Delhi"
+    },
+    {
+      "id": "h2",
+      "name": "East Hub — Laxmi Nagar",
+      "lat": 28.63,
+      "lon": 77.277,
+      "address": "Vikas Marg, Laxmi Nagar (fictional hub)",
+      "open_hours": "11:00–22:30",
+      "stock": {
+        "blanket": 80,
+        "quilt": 25,
+        "jacket": 45,
+        "thermal": 30,
+        "warm_kit": 60,
+        "child_kit": 20,
+        "hot_meal": 60,
+        "tarpaulin": 12
+      },
+      "city": "Delhi"
+    },
+    {
+      "id": "h3",
+      "name": "South Hub — Lajpat Nagar",
+      "lat": 28.567,
+      "lon": 77.243,
+      "address": "Ring Road side, Lajpat Nagar (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 60,
+        "quilt": 20,
+        "jacket": 40,
+        "thermal": 25,
+        "warm_kit": 50,
+        "child_kit": 22,
+        "hot_meal": 50,
+        "tarpaulin": 10
+      },
+      "city": "Delhi"
+    },
+    {
+      "id": "h4",
+      "name": "Srinagar Hub — Rajbagh",
+      "city": "Srinagar",
+      "lat": 34.0655,
+      "lon": 74.825,
+      "address": "Near Rajbagh bund (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 48,
+        "quilt": 20,
+        "jacket": 24,
+        "thermal": 16,
+        "warm_kit": 32,
+        "child_kit": 12,
+        "hot_meal": 40,
+        "tarpaulin": 6
+      }
+    },
+    {
+      "id": "h5",
+      "name": "Chandigarh Hub — Sector 17",
+      "city": "Chandigarh",
+      "lat": 30.741,
+      "lon": 76.782,
+      "address": "Sector 17 plaza (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 60,
+        "quilt": 25,
+        "jacket": 30,
+        "thermal": 20,
+        "warm_kit": 40,
+        "child_kit": 15,
+        "hot_meal": 50,
+        "tarpaulin": 8
+      }
+    },
+    {
+      "id": "h6",
+      "name": "Lucknow Hub — Hazratganj",
+      "city": "Lucknow",
+      "lat": 26.85,
+      "lon": 80.946,
+      "address": "Off Hazratganj market (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 60,
+        "quilt": 25,
+        "jacket": 30,
+        "thermal": 20,
+        "warm_kit": 40,
+        "child_kit": 15,
+        "hot_meal": 50,
+        "tarpaulin": 8
+      }
+    },
+    {
+      "id": "h7",
+      "name": "Patna Hub — Boring Road",
+      "city": "Patna",
+      "lat": 25.616,
+      "lon": 85.116,
+      "address": "Boring Road crossing (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 60,
+        "quilt": 25,
+        "jacket": 30,
+        "thermal": 20,
+        "warm_kit": 40,
+        "child_kit": 15,
+        "hot_meal": 50,
+        "tarpaulin": 8
+      }
+    },
+    {
+      "id": "h8",
+      "name": "Jaipur Hub — MI Road",
+      "city": "Jaipur",
+      "lat": 26.915,
+      "lon": 75.805,
+      "address": "MI Road (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 60,
+        "quilt": 25,
+        "jacket": 30,
+        "thermal": 20,
+        "warm_kit": 40,
+        "child_kit": 15,
+        "hot_meal": 50,
+        "tarpaulin": 8
+      }
+    },
+    {
+      "id": "h9",
+      "name": "Kolkata Hub — Park Street",
+      "city": "Kolkata",
+      "lat": 22.553,
+      "lon": 88.352,
+      "address": "Park Street (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 60,
+        "quilt": 25,
+        "jacket": 30,
+        "thermal": 20,
+        "warm_kit": 40,
+        "child_kit": 15,
+        "hot_meal": 50,
+        "tarpaulin": 8
+      }
+    },
+    {
+      "id": "h10",
+      "name": "Mumbai Hub — Byculla",
+      "city": "Mumbai",
+      "lat": 18.979,
+      "lon": 72.833,
+      "address": "Near Byculla station (fictional hub)",
+      "open_hours": "10:00–22:00",
+      "stock": {
+        "blanket": 60,
+        "quilt": 25,
+        "jacket": 30,
+        "thermal": 20,
+        "warm_kit": 40,
+        "child_kit": 15,
+        "hot_meal": 50,
+        "tarpaulin": 8
+      }
+    }
+  ],
+  "volunteers": [
+    {
+      "id": "v1",
+      "name": "Priya Mehta",
+      "email": "priya@example.com",
+      "lat": 28.64,
+      "lon": 77.225,
+      "vehicle": "bike",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v2",
+      "name": "Arjun Rawat",
+      "email": "arjun@example.com",
+      "lat": 28.655,
+      "lon": 77.26,
+      "vehicle": "bike",
+      "languages": [
+        "hi"
+      ]
+    },
+    {
+      "id": "v3",
+      "name": "Sana Qureshi",
+      "email": "sana@example.com",
+      "lat": 28.58,
+      "lon": 77.24,
+      "vehicle": "bike",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v4",
+      "name": "Ravi Kumar",
+      "email": "ravi@example.com",
+      "lat": 28.635,
+      "lon": 77.285,
+      "vehicle": "auto",
+      "languages": [
+        "hi"
+      ]
+    },
+    {
+      "id": "v5",
+      "name": "Meera Iyer",
+      "email": "meera@example.com",
+      "lat": 28.56,
+      "lon": 77.25,
+      "vehicle": "auto",
+      "languages": [
+        "en",
+        "hi"
+      ]
+    },
+    {
+      "id": "v6",
+      "name": "Kabir Singh",
+      "email": "kabir@example.com",
+      "lat": 28.66,
+      "lon": 77.22,
+      "vehicle": "car",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v7",
+      "name": "Neha Bansal",
+      "email": "neha@example.com",
+      "lat": 28.62,
+      "lon": 77.29,
+      "vehicle": "car",
+      "languages": [
+        "en",
+        "hi"
+      ]
+    },
+    {
+      "id": "v8",
+      "name": "Imran Ali",
+      "email": "imran@example.com",
+      "lat": 28.648,
+      "lon": 77.235,
+      "vehicle": "van",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v9",
+      "name": "Aamir Bhat",
+      "email": "v9@example.com",
+      "lat": 34.068,
+      "lon": 74.815,
+      "vehicle": "car",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v10",
+      "name": "Harpreet Kaur",
+      "email": "v10@example.com",
+      "lat": 30.735,
+      "lon": 76.78,
+      "vehicle": "auto",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v11",
+      "name": "Saurabh Tiwari",
+      "email": "v11@example.com",
+      "lat": 26.845,
+      "lon": 80.94,
+      "vehicle": "bike",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v12",
+      "name": "Nazia Khan",
+      "email": "v12@example.com",
+      "lat": 26.85,
+      "lon": 80.93,
+      "vehicle": "car",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v13",
+      "name": "Rahul Verma",
+      "email": "v13@example.com",
+      "lat": 25.612,
+      "lon": 85.125,
+      "vehicle": "auto",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v14",
+      "name": "Kavya Sharma",
+      "email": "v14@example.com",
+      "lat": 26.912,
+      "lon": 75.8,
+      "vehicle": "bike",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v15",
+      "name": "Debashis Roy",
+      "email": "v15@example.com",
+      "lat": 22.56,
+      "lon": 88.355,
+      "vehicle": "car",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "v16",
+      "name": "Sneha Patil",
+      "email": "v16@example.com",
+      "lat": 18.985,
+      "lon": 72.835,
+      "vehicle": "bike",
+      "languages": [
+        "hi",
+        "en"
+      ]
+    }
+  ],
+  "needs": [
+    {
+      "id": "n01",
+      "hours_ago": 3,
+      "zone_id": "z01",
+      "lat": 28.6684,
+      "lon": 77.2291,
+      "location_text": "Kashmere Gate flyover ke neeche, bus adda side",
+      "people_count": 7,
+      "children_count": 2,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 7
+        },
+        {
+          "item": "child_kit",
+          "qty": 2
+        }
+      ],
+      "urgency": "high",
+      "language": "hinglish",
+      "raw_text": "Kashmere Gate flyover ke neeche 7 log hain, 2 bachche bhi, kambal nahi hai",
+      "notes": "Seven people including two children under the flyover without blankets.",
+      "safety_flags": [
+        "children"
+      ]
+    },
+    {
+      "id": "n02",
+      "hours_ago": 2,
+      "zone_id": "z01",
+      "lat": 28.6686,
+      "lon": 77.2294,
+      "location_text": "ISBT flyover pillar 14 ke paas",
+      "people_count": 6,
+      "children_count": 1,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 6
+        }
+      ],
+      "urgency": "high",
+      "language": "hinglish",
+      "raw_text": "ISBT flyover pillar ke paas 6 log khule mein so rahe hain, ek bachcha, kambal chahiye",
+      "notes": "Likely the same group as n01: six people under the ISBT flyover need blankets.",
+      "duplicate_of": "n01",
+      "safety_flags": [
+        "children"
+      ]
+    },
+    {
+      "id": "n03",
+      "hours_ago": 5,
+      "zone_id": "z02",
+      "lat": 28.6571,
+      "lon": 77.2466,
+      "location_text": "यमुना पुश्ता, घाट नंबर 3 के पास",
+      "people_count": 14,
+      "children_count": 3,
+      "elderly_count": 2,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 14
+        },
+        {
+          "item": "tarpaulin",
+          "qty": 3
+        },
+        {
+          "item": "child_kit",
+          "qty": 3
+        }
+      ],
+      "urgency": "critical",
+      "language": "hi",
+      "raw_text": "यमुना पुश्ता घाट 3 के पास 14 लोग हैं, 3 बच्चे और 2 बुजुर्ग, ठंडी हवा बहुत है, तिरपाल भी चाहिए",
+      "notes": "Fourteen people incl. three children and two elderly exposed to river wind.",
+      "safety_flags": [
+        "children",
+        "elderly"
+      ]
+    },
+    {
+      "id": "n04",
+      "hours_ago": 8,
+      "zone_id": "z03",
+      "lat": 28.6603,
+      "lon": 77.2262,
+      "location_text": "Old Delhi station parking, gate 2",
+      "people_count": 9,
+      "children_count": 0,
+      "elderly_count": 1,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 9
+        },
+        {
+          "item": "hot_meal",
+          "qty": 9
+        }
+      ],
+      "urgency": "high",
+      "language": "en",
+      "raw_text": "9 people sleeping in the open near gate 2 parking of Old Delhi station, one old man, they haven't eaten",
+      "notes": "Nine people incl. one elderly sleeping in the open, no food.",
+      "safety_flags": [
+        "elderly"
+      ]
+    },
+    {
+      "id": "n05",
+      "hours_ago": 4,
+      "zone_id": "z08",
+      "lat": 28.5668,
+      "lon": 77.2088,
+      "location_text": "AIIMS gate 2 ke bahar, subway ke paas",
+      "people_count": 12,
+      "children_count": 0,
+      "elderly_count": 4,
+      "items": [
+        {
+          "item": "quilt",
+          "qty": 6
+        },
+        {
+          "item": "blanket",
+          "qty": 6
+        },
+        {
+          "item": "warm_kit",
+          "qty": 12
+        }
+      ],
+      "urgency": "critical",
+      "language": "hinglish",
+      "raw_text": "AIIMS gate 2 ke bahar mareezon ke ghar wale so rahe hain, 12 log, 4 buzurg, ek dadi ko bahut thand lag rahi hai",
+      "notes": "Patients' families outside AIIMS gate 2; one elderly woman very cold.",
+      "safety_flags": [
+        "elderly",
+        "person unwell"
+      ]
+    },
+    {
+      "id": "n06",
+      "hours_ago": 10,
+      "zone_id": "z05",
+      "lat": 28.6425,
+      "lon": 77.2178,
+      "location_text": "Paharganj side, near NDLS foot overbridge",
+      "people_count": 8,
+      "children_count": 0,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "jacket",
+          "qty": 8
+        },
+        {
+          "item": "warm_kit",
+          "qty": 8
+        }
+      ],
+      "urgency": "medium",
+      "language": "en",
+      "raw_text": "8 porters near the Paharganj side foot overbridge have thin shawls, need jackets or sweaters",
+      "notes": "Eight porters with insufficient warm clothing.",
+      "safety_flags": []
+    },
+    {
+      "id": "n07",
+      "hours_ago": 6,
+      "zone_id": "z09",
+      "lat": 28.6475,
+      "lon": 77.315,
+      "location_text": "Anand Vihar bus adda platform 5",
+      "people_count": 10,
+      "children_count": 2,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 10
+        },
+        {
+          "item": "child_kit",
+          "qty": 2
+        },
+        {
+          "item": "hot_meal",
+          "qty": 10
+        }
+      ],
+      "urgency": "high",
+      "language": "hinglish",
+      "raw_text": "anand vihar bus adda platform 5 pe 10 mazdoor family ke saath, 2 bachche, khana aur kambal dono chahiye",
+      "notes": "Ten migrant workers with two children waiting overnight, need food and blankets.",
+      "safety_flags": [
+        "children"
+      ]
+    },
+    {
+      "id": "n08",
+      "hours_ago": 12,
+      "zone_id": "z06",
+      "lat": 28.5889,
+      "lon": 77.2422,
+      "location_text": "निज़ामुद्दीन दरगाह वाली गली",
+      "people_count": 5,
+      "children_count": 0,
+      "elderly_count": 2,
+      "items": [
+        {
+          "item": "quilt",
+          "qty": 5
+        }
+      ],
+      "urgency": "medium",
+      "language": "hi",
+      "raw_text": "निज़ामुद्दीन दरगाह की गली में 5 लोग, 2 बुजुर्ग, रज़ाई चाहिए",
+      "notes": "Five people incl. two elderly near the dargah lane need quilts.",
+      "safety_flags": [
+        "elderly"
+      ]
+    },
+    {
+      "id": "n09",
+      "hours_ago": 7,
+      "zone_id": "z12",
+      "lat": 28.7255,
+      "lon": 77.169,
+      "location_text": "Azadpur mandi gate 3",
+      "people_count": 11,
+      "children_count": 0,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 11
+        },
+        {
+          "item": "warm_kit",
+          "qty": 11
+        }
+      ],
+      "urgency": "high",
+      "language": "en",
+      "raw_text": "Around 11 mandi workers sleeping on carts near Azadpur mandi gate 3 without blankets",
+      "notes": "Eleven mandi workers sleeping on carts without blankets.",
+      "safety_flags": []
+    },
+    {
+      "id": "n10",
+      "hours_ago": 15,
+      "zone_id": "z18",
+      "lat": 28.5395,
+      "lon": 77.2565,
+      "location_text": "Kalkaji mandir ke peeche footpath",
+      "people_count": 4,
+      "children_count": 1,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 4
+        },
+        {
+          "item": "child_kit",
+          "qty": 1
+        }
+      ],
+      "urgency": "medium",
+      "language": "hinglish",
+      "raw_text": "kalkaji mandir ke peeche ek family hai, 4 log, ek chhota bachcha, kambal kam hai",
+      "notes": "A family of four with a small child has too few blankets.",
+      "safety_flags": [
+        "children"
+      ]
+    },
+    {
+      "id": "n11",
+      "hours_ago": 20,
+      "zone_id": "z15",
+      "lat": 28.6185,
+      "lon": 77.0342,
+      "location_text": "Dwarka Mor metro pillar 770",
+      "people_count": 6,
+      "children_count": 0,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "thermal",
+          "qty": 6
+        },
+        {
+          "item": "warm_kit",
+          "qty": 6
+        }
+      ],
+      "urgency": "low",
+      "language": "en",
+      "raw_text": "Six daily-wage workers at the Dwarka Mor labour chowk could use thermals this week",
+      "notes": "Six labourers would benefit from thermals this week.",
+      "safety_flags": []
+    },
+    {
+      "id": "n12",
+      "hours_ago": 1,
+      "zone_id": "z10",
+      "lat": 28.6712,
+      "lon": 77.2715,
+      "location_text": "सीलमपुर मेट्रो के नीचे",
+      "people_count": 3,
+      "children_count": 1,
+      "elderly_count": 1,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 3
+        },
+        {
+          "item": "child_kit",
+          "qty": 1
+        }
+      ],
+      "urgency": "critical",
+      "language": "hi",
+      "raw_text": "सीलमपुर मेट्रो के नीचे एक माँ, नवजात बच्चा और बूढ़ी दादी, बच्चा काँप रहा है",
+      "notes": "Mother with a newborn and an elderly woman under the metro; infant shivering.",
+      "safety_flags": [
+        "infant",
+        "elderly"
+      ]
+    },
+    {
+      "id": "n13",
+      "hours_ago": 2,
+      "zone_id": "zsr2",
+      "lat": 34.0725,
+      "lon": 74.791,
+      "location_text": "Batamaloo bus stand ke shed mein",
+      "people_count": 6,
+      "children_count": 1,
+      "elderly_count": 2,
+      "items": [
+        {
+          "item": "quilt",
+          "qty": 6
+        },
+        {
+          "item": "thermal",
+          "qty": 6
+        },
+        {
+          "item": "child_kit",
+          "qty": 1
+        }
+      ],
+      "urgency": "critical",
+      "language": "hinglish",
+      "raw_text": "Batamaloo bus stand ke shed mein",
+      "notes": "Six people incl. two elderly and a child under the bus stand shed in sub-zero cold.",
+      "safety_flags": [
+        "elderly",
+        "children"
+      ]
+    },
+    {
+      "id": "n14",
+      "hours_ago": 4,
+      "zone_id": "zch1",
+      "lat": 30.7655,
+      "lon": 76.776,
+      "location_text": "PGI emergency gate ke bahar",
+      "people_count": 8,
+      "children_count": 0,
+      "elderly_count": 3,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 8
+        },
+        {
+          "item": "warm_kit",
+          "qty": 8
+        }
+      ],
+      "urgency": "high",
+      "language": "hinglish",
+      "raw_text": "PGI emergency gate ke bahar",
+      "notes": "Eight patients' attendants incl. three elderly outside the emergency gate.",
+      "safety_flags": [
+        "elderly"
+      ]
+    },
+    {
+      "id": "n15",
+      "hours_ago": 5,
+      "zone_id": "zlk1",
+      "lat": 26.8325,
+      "lon": 80.9238,
+      "location_text": "Charbagh station parking ke paas",
+      "people_count": 10,
+      "children_count": 3,
+      "elderly_count": 1,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 10
+        },
+        {
+          "item": "child_kit",
+          "qty": 3
+        },
+        {
+          "item": "hot_meal",
+          "qty": 10
+        }
+      ],
+      "urgency": "high",
+      "language": "hinglish",
+      "raw_text": "Charbagh station parking ke paas",
+      "notes": "Ten people incl. three children near the station parking, no blankets.",
+      "safety_flags": [
+        "children"
+      ]
+    },
+    {
+      "id": "n16",
+      "hours_ago": 7,
+      "zone_id": "zpt2",
+      "lat": 25.6205,
+      "lon": 85.1495,
+      "location_text": "PMCH ke gate number 2 ke paas",
+      "people_count": 5,
+      "children_count": 0,
+      "elderly_count": 2,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 5
+        },
+        {
+          "item": "hot_meal",
+          "qty": 5
+        }
+      ],
+      "urgency": "medium",
+      "language": "hinglish",
+      "raw_text": "PMCH ke gate number 2 ke paas",
+      "notes": "Five attendants incl. two elderly outside the hospital gate.",
+      "safety_flags": [
+        "elderly"
+      ]
+    },
+    {
+      "id": "n17",
+      "hours_ago": 6,
+      "zone_id": "zkl1",
+      "lat": 22.568,
+      "lon": 88.3705,
+      "location_text": "Sealdah flyover er niche",
+      "people_count": 7,
+      "children_count": 2,
+      "elderly_count": 0,
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 7
+        },
+        {
+          "item": "child_kit",
+          "qty": 2
+        }
+      ],
+      "urgency": "medium",
+      "language": "hinglish",
+      "raw_text": "Sealdah flyover er niche",
+      "notes": "Seven people incl. two children under the flyover.",
+      "safety_flags": [
+        "children"
+      ]
+    }
+  ],
+  "pledges": [
+    {
+      "id": "p1",
+      "days_ago": 3,
+      "donor_display_name": "Ananya S.",
+      "donor_email": "ananya@example.com",
+      "hub_id": "h1",
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 20
+        },
+        {
+          "item": "warm_kit",
+          "qty": 10
+        }
+      ],
+      "received": true
+    },
+    {
+      "id": "p2",
+      "days_ago": 2,
+      "donor_display_name": "Team Byte Club",
+      "donor_email": "byteclub@example.com",
+      "hub_id": "h3",
+      "items": [
+        {
+          "item": "quilt",
+          "qty": 12
+        },
+        {
+          "item": "jacket",
+          "qty": 15
+        }
+      ],
+      "received": true
+    },
+    {
+      "id": "p3",
+      "days_ago": 1,
+      "donor_display_name": "Rahul & family",
+      "donor_email": null,
+      "hub_id": "h2",
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 10
+        },
+        {
+          "item": "child_kit",
+          "qty": 6
+        }
+      ],
+      "received": false
+    },
+    {
+      "id": "p4",
+      "days_ago": 1,
+      "donor_display_name": "Anonymous",
+      "donor_email": null,
+      "hub_id": "h1",
+      "items": [
+        {
+          "item": "hot_meal",
+          "qty": 40
+        }
+      ],
+      "received": false
+    },
+    {
+      "id": "p5",
+      "days_ago": 0,
+      "donor_display_name": "Sunrise Apartments RWA",
+      "donor_email": "rwa@example.com",
+      "hub_id": "h3",
+      "items": [
+        {
+          "item": "blanket",
+          "qty": 25
+        },
+        {
+          "item": "thermal",
+          "qty": 20
+        }
+      ],
+      "received": false
+    }
+  ]
+}

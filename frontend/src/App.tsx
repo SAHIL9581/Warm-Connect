@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { Skeleton, ToastProvider } from './components/ui'
+import { CityContext } from './hooks/useCity'
 import { LangContext, type Lang } from './i18n'
 import HomePage from './pages/HomePage'
 
@@ -24,8 +25,11 @@ function ScrollTop() {
 export default function App() {
   const [lang, setLangState] = useState<Lang>(() => (localStorage.getItem('wc_lang') === 'hi' ? 'hi' : 'en'))
   const setLang = (l: Lang) => { localStorage.setItem('wc_lang', l); setLangState(l) }
+  const [city, setCityState] = useState(() => localStorage.getItem('wc_city') ?? '')
+  const setCity = useCallback((c: string) => { localStorage.setItem('wc_city', c); setCityState(c) }, [])
   return (
     <LangContext.Provider value={{ lang, setLang }}>
+    <CityContext.Provider value={{ city, setCity }}>
       <ToastProvider>
         <ScrollTop />
         <AppShell>
@@ -45,6 +49,7 @@ export default function App() {
           </Suspense>
         </AppShell>
       </ToastProvider>
+    </CityContext.Provider>
     </LangContext.Provider>
   )
 }

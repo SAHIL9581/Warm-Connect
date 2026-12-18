@@ -301,7 +301,7 @@ export function AllocationPreview({ result }: { result: AllocationResult }) {
           <h4 className="mb-1 text-sm font-bold text-red-900">Unmet tonight</h4>
           <ul className="space-y-0.5 text-sm text-red-900">
             {result.unmet.map((u, i) => (
-              <li key={i}>{u.qty} {itemLabel(u.item).toLowerCase()} · {u.zone_name} — {u.reason === 'no_stock' ? 'no stock at any hub' : 'no free volunteer'}</li>
+              <li key={i}>{u.qty} {itemLabel(u.item).toLowerCase()} · {u.zone_name} — {u.reason === 'no_stock' ? 'no stock at nearby hubs' : u.reason === 'no_hub_nearby' ? 'no hub within 50 km — open one here' : 'no free volunteer nearby'}</li>
             ))}
           </ul>
         </div>

@@ -7,12 +7,15 @@ import { Button, Card, EmptyState, ErrorState, Field, Input, Select, Skeleton, c
 import { useIdentity } from '../hooks/useIdentity'
 import { useLang, useT } from '../i18n'
 import { api } from '../lib/api'
-import { DELHI, VEHICLE_EMOJI } from '../lib/format'
+import { INDIA, useCity } from '../hooks/useCity'
+import { VEHICLE_EMOJI } from '../lib/format'
 
 function SignUp({ onDone }: { onDone: (v: { id: string; name: string; vehicle: string }) => void }) {
   const toast = useToast()
   const qc = useQueryClient()
-  const [f, setF] = useState({ name: '', email: '', vehicle: 'bike', from: '19:00', to: '23:30', hi: true, en: true, lat: DELHI.lat, lon: DELHI.lon })
+  const { centre } = useCity()
+  const start = centre ?? INDIA
+  const [f, setF] = useState({ name: '', email: '', vehicle: 'bike', from: '19:00', to: '23:30', hi: true, en: true, lat: start.lat, lon: start.lon })
   const m = useMutation({
     mutationFn: () => api.signUp({
       name: f.name.trim(), email: f.email.trim() || undefined, lat: f.lat, lon: f.lon, vehicle: f.vehicle,
@@ -49,7 +52,7 @@ function SignUp({ onDone }: { onDone: (v: { id: string; name: string; vehicle: s
       </fieldset>
       <div>
         <p className="mb-2 text-sm font-semibold">Home area (approximate is fine)</p>
-        <PinPicker lat={f.lat} lon={f.lon} onChange={(lat, lon) => setF((x) => ({ ...x, lat, lon }))} className="h-56" />
+        <PinPicker lat={f.lat} lon={f.lon} zoom={centre ? 12 : 5} onChange={(lat, lon) => setF((x) => ({ ...x, lat, lon }))} className="h-56" />
       </div>
       <Button type="submit" size="lg" className="w-full" loading={m.isPending}><UserPlus className="size-5" />Sign up</Button>
     </form>
@@ -62,6 +65,7 @@ export default function VolunteerPage() {
   const [identity, setIdentity] = useIdentity()
   const [tab, setTab] = useState<'pick' | 'new'>('pick')
   const vols = useQuery({ queryKey: ['volunteers'], queryFn: api.volunteers })
+  const at = useCity()
   const missions = useQuery({
     queryKey: ['missions', identity?.id], queryFn: () => api.missions({ volunteer_id: identity!.id }),
     enabled: !!identity, refetchInterval: 15_000,
@@ -86,7 +90,7 @@ export default function VolunteerPage() {
           {tab === 'new' ? <SignUp onDone={(v) => setIdentity({ id: v.id, name: v.name, vehicle: v.vehicle })} /> : vols.isLoading ? <Skeleton className="h-60" /> :
             vols.isError ? <ErrorState error={vols.error} retry={vols.refetch} /> : (
               <ul className="grid gap-2 sm:grid-cols-2">
-                {vols.data!.map((v) => (
+                {vols.data!.filter(at.volunteer).map((v) => (
                   <li key={v.id}>
                     <button onClick={() => setIdentity({ id: v.id, name: v.name, vehicle: v.vehicle })}
                       className="flex min-h-14 w-full items-center gap-3 rounded-xl bg-white p-3 text-left ring-1 ring-navy/10 hover:bg-ember-50 hover:ring-ember-300">

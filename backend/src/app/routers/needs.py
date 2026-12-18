@@ -8,8 +8,8 @@ from app.deps import ApiError, is_coordinator, not_found, require_coordinator, s
 from app.engine import dedupe
 from app.engine.priority import priority
 from app.engine.wvi import wvi_by_zone
-from app.geo import nearest_zone
-from app.models import DuplicateCheck, Need, NeedCreate, NeedItem, NeedPatch, ParseRequest, new_id, utcnow
+from app.geo import AUTO_ZONE_KM, CITY_KM, haversine_km, nearest_zone
+from app.models import DuplicateCheck, Need, NeedCreate, NeedItem, NeedPatch, ParseRequest, Zone, new_id, utcnow
 from app.store import Store
 
 router = APIRouter(prefix="/api/needs")
@@ -41,10 +41,26 @@ def check_duplicate(body: DuplicateCheck, store: Store = Depends(store_dep)):
     return {"candidates": found}
 
 
+def zone_for(store: Store, zones: list[Zone], lat: float, lon: float, place: str) -> Zone:
+    """Nearest zone, or a new one when the report is far from every zone (anywhere in India)."""
+    near = nearest_zone(lat, lon, zones) if zones else None
+    dist = haversine_km(lat, lon, near.lat, near.lon) if near else float("inf")
+    if near and dist <= AUTO_ZONE_KM:
+        return near
+    name = clean_text(place)[:48].strip(" ,.-") or f"Area near {lat:.3f}, {lon:.3f}"
+    z = Zone(id=new_id("za"), name=name, city=near.city if near and dist <= CITY_KM else "Other areas",
+             lat=round(lat, 4), lon=round(lon, 4), radius_km=2.0, landmarks=[name], unsheltered_est=120,
+             shelter_capacity=30, elderly_child_share=0.3,
+             notes="Created from a report; estimates are placeholders until surveyed.")
+    store.put("ZONE", z.id, z.model_dump())
+    zones.append(z)
+    return z
+
+
 @router.post("", status_code=201)
 def create(body: NeedCreate, store: Store = Depends(store_dep)):
     zones = repo.zones(store)
-    zone = nearest_zone(body.lat, body.lon, zones)
+    zone = zone_for(store, zones, body.lat, body.lon, body.location_text)
     if body.duplicate_of and not repo.need(store, body.duplicate_of):
         raise not_found("Duplicate target")
     merged: dict[str, int] = {}

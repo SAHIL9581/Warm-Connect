@@ -2,6 +2,10 @@ import math
 import re
 
 ROAD_FACTOR = 1.3
+AUTO_ZONE_KM = 25.0      # a report farther than this from every zone starts a zone of its own
+CITY_KM = 60.0           # ...which joins the nearest zone's city if one is this close
+MAX_HUB_KM = 50.0        # stock is never sourced from a hub farther away than this
+MAX_VOLUNTEER_KM = 40.0  # volunteers are only paired with hubs this close
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -21,7 +25,10 @@ def nearest_zone(lat: float, lon: float, zones):
 
 
 _STOP = {"ke", "ki", "ka", "ne", "near", "the", "neeche", "niche", "paas", "pass", "under", "at", "in",
-         "se", "par", "pe", "me", "mein", "of", "and", "side", "road", "area", "flyover", "station"}
+         "se", "par", "pe", "me", "mein", "of", "and", "side", "road", "area", "flyover", "station",
+         # generic place words: "Bhopal railway station" must not match "Old Delhi Railway Station"
+         "railway", "rly", "stn", "bus", "stand", "adda", "hospital", "gate", "junction", "market", "metro",
+         "platform", "sector", "number", "bahar", "old", "new", "main", "city", "isbt", "terminal"}
 
 
 def _tokens(text: str) -> set[str]:
