@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+node_modules/
+dist/
+.aws-sam/
+backend/.uploads/
+.pytest_cache/
+.ruff_cache/
+samconfig.toml
+*.log
