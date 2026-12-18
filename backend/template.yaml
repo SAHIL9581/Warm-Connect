@@ -1,0 +1,114 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WarmConnect - winter relief network backend
+
+Parameters:
+  GeminiApiKey: { Type: String, NoEcho: true, Default: "" }
+  GeminiModel: { Type: String, Default: gemini-2.5-flash }
+  CoordinatorKey: { Type: String, NoEcho: true, Default: winter-demo }
+  CoordinatorEmail: { Type: String, Default: "" }
+  AllowedOrigin: { Type: String, Default: "*" }
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [x86_64]
+    MemorySize: 1024
+    Timeout: 29
+    CodeUri: src/
+    Environment:
+      Variables:
+        APP_ENV: aws
+        TABLE_NAME: !Ref AppTable
+        BUCKET_NAME: !Ref ProofBucket
+        ALERTS_TOPIC_ARN: !Ref AlertsTopic
+        GEMINI_API_KEY: !Ref GeminiApiKey
+        GEMINI_MODEL: !Ref GeminiModel
+        COORDINATOR_KEY: !Ref CoordinatorKey
+        COORDINATOR_EMAIL: !Ref CoordinatorEmail
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+
+Resources:
+  AppTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+
+  ProofBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      CorsConfiguration:
+        CorsRules:
+          - AllowedMethods: [PUT, GET]
+            AllowedOrigins: [!Ref AllowedOrigin]
+            AllowedHeaders: ["*"]
+            MaxAge: 3000
+      LifecycleConfiguration:
+        Rules:
+          - { Id: expire-proofs, Status: Enabled, ExpirationInDays: 30 }
+
+  AlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties: { DisplayName: WarmConnect }
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET, POST, PATCH, PUT, DELETE, OPTIONS]
+        AllowHeaders: [content-type, x-coordinator-key]
+        MaxAge: 600
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.lambda_handlers.api_handler
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref AppTable }
+        - S3CrudPolicy: { BucketName: !Ref ProofBucket }
+        - Statement:
+            - Effect: Allow
+              Action: [sns:Publish, sns:Subscribe]
+              Resource: !Ref AlertsTopic
+      Events:
+        Proxy:
+          Type: HttpApi
+          Properties: { ApiId: !Ref HttpApi, Path: "/{proxy+}", Method: ANY }
+
+  NightWatchFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.lambda_handlers.nightwatch_handler
+      Timeout: 300
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref AppTable }
+        - Statement:
+            - Effect: Allow
+              Action: [sns:Publish, sns:Subscribe]
+              Resource: !Ref AlertsTopic
+      Events:
+        Evening:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: cron(0 18 * * ? *)
+            ScheduleExpressionTimezone: Asia/Kolkata
+
+Outputs:
+  ApiUrl: { Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com" }
+  TableName: { Value: !Ref AppTable }
+  BucketName: { Value: !Ref ProofBucket }
+  TopicArn: { Value: !Ref AlertsTopic }
+  NightWatchFunctionName: { Value: !Ref NightWatchFunction }

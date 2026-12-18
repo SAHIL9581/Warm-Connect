@@ -7,8 +7,10 @@ import logging
 from app import repo
 from app.ai.service import night_brief
 from app.clients.notifier import get_notifier
+from app.config import get_settings
 from app.engine.priority import refresh_priorities
 from app.engine.wvi import build_snapshot, open_people_by_zone
+from app.models import utcnow
 from app.store import Store
 
 log = logging.getLogger(__name__)
@@ -34,6 +36,10 @@ async def run_nightwatch(store: Store, notify: bool = True, lang: str = "en") ->
 
     if notify:
         n = get_notifier(store)
+        email = get_settings().coordinator_email
+        if email and n.kind == "sns" and store.get("META", "coordinator_sub") is None:
+            n.subscribe(email, ["coordinator"])  # AWS emails a confirmation link once
+            store.put("META", "coordinator_sub", {"at": utcnow().isoformat()})
         body = [brief["headline"], "", brief["situation"], "", "Priority zones:"]
         body += [f"- {z['zone_name']}: {z['why']}" for z in brief["priority_zones"]]
         if brief["stock_warnings"]:

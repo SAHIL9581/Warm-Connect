@@ -142,3 +142,25 @@ def test_bad_upload_key_rejected(client):
     assert client.put("/api/uploads/local/../../etc/passwd", content=b"x",
                       headers={"content-type": "image/jpeg"}).status_code in (400, 404)
     assert client.post("/api/uploads/presign", json={"content_type": "text/html"}).status_code == 422
+
+
+async def test_nightwatch_subscribes_coordinator_once(store, meteo, monkeypatch):
+    from app.config import get_settings
+    from app.engine import nightwatch
+
+    class FakeSns:
+        kind, subs, sent = "sns", [], []
+
+        def subscribe(self, email, audiences):
+            self.subs.append((email, audiences))
+
+        def publish(self, audience, subject, message):
+            self.sent.append(audience)
+
+    fake = FakeSns()
+    monkeypatch.setattr(nightwatch, "get_notifier", lambda s: fake)
+    monkeypatch.setattr(get_settings(), "coordinator_email", "ops@example.org")
+    await nightwatch.run_nightwatch(store)
+    await nightwatch.run_nightwatch(store)
+    assert fake.subs == [("ops@example.org", ["coordinator"])]
+    assert "coordinator" in fake.sent
