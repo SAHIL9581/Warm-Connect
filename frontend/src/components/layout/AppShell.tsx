@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Cloud, Database, HandHeart, Info, MapPin, Megaphone, RotateCcw, Sparkles, Truck, Users } from 'lucide-react'
+import { Cloud, Database, Download, HandHeart, Info, MapPin, Megaphone, RotateCcw, Sparkles, Truck, Users } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useCity } from '../../hooks/useCity'
+import { useInstallPrompt } from '../../hooks/useInstallPrompt'
 import { useLang } from '../../i18n'
 import { api, coordinatorKey } from '../../lib/api'
 import { Logo } from '../domain'
@@ -48,6 +49,20 @@ function CityPicker() {
   )
 }
 
+function InstallButton() {
+  const { lang } = useLang()
+  const install = useInstallPrompt()
+  if (!install) return null
+  const label = lang === 'hi' ? 'ऐप इंस्टॉल करें' : 'Install app'
+  return (
+    <button onClick={install} aria-label={label} title={label}
+      className="flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-xl bg-ember-600 px-2.5 text-sm font-semibold text-white hover:bg-ember-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember-500 focus-visible:ring-offset-2">
+      <Download className="size-4" aria-hidden />
+      <span className="hidden sm:inline" lang={lang}>{label}</span>
+    </button>
+  )
+}
+
 function NavBar() {
   const { lang, setLang } = useLang()
   const link = ({ isActive }: { isActive: boolean }) =>
@@ -63,6 +78,7 @@ function NavBar() {
         <div className="ml-auto flex items-center gap-1">
           <NavLink to="/impact" className={link}>Impact</NavLink>
           <NavLink to="/how-it-works" className={link}>How it works</NavLink>
+          <InstallButton />
           <CityPicker />
           <div className="flex rounded-xl bg-navy/5 p-1" role="group" aria-label="Language">
             {(['en', 'hi'] as const).map((l) => (

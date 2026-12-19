@@ -1,0 +1,23 @@
+{
+  "name": "WarmConnect — Winter Relief Network",
+  "short_name": "WarmConnect",
+  "description": "Report people out in the cold in any language, run volunteer missions, and see where donated blankets went.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf7f2",
+  "theme_color": "#ea580c",
+  "lang": "en-IN",
+  "categories": ["social", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Report a need", "short_name": "Report", "url": "/report", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "My volunteer missions", "short_name": "Missions", "url": "/volunteer", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Donate items", "short_name": "Donate", "url": "/donate", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
