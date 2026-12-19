@@ -14,7 +14,7 @@ class Settings:
     def __init__(self) -> None:
         self.app_env = os.getenv("APP_ENV", "local")
         self.gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip()
-        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
         self.coordinator_key = os.getenv("COORDINATOR_KEY", "winter-demo")
         self.coordinator_email = os.getenv("COORDINATOR_EMAIL", "").strip()
         self.table_name = os.getenv("TABLE_NAME", "").strip()

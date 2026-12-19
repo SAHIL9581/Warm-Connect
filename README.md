@@ -151,7 +151,7 @@ The coordinator key for the demo is `winter-demo`, and the UI tells you so. It i
 
 | Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | In-product AI (default `gemini-2.5-flash`); empty means the rules fallback |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | In-product AI (default `gemini-3.5-flash-lite`); empty means the rules fallback |
 | `COORDINATOR_KEY` | Guard for privileged writes (header `X-Coordinator-Key`) |
 | `COORDINATOR_EMAIL` | Optional; subscribed to the night brief on the first Night Watch run |
 | `TABLE_NAME`, `BUCKET_NAME`, `ALERTS_TOPIC_ARN` | Set by SAM. When empty, the app uses memory, local uploads and the outbox |

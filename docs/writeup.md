@@ -35,7 +35,7 @@ WVI = 100 · (0.35·cold + 0.25·exposure + 0.15·shelter_gap + 0.15·pressure +
 
 Every score comes with plain-language drivers such as "Shelter beds cover only 20% of estimated people outside". A zone is flagged as a **cold surge** when it feels ≤ 5 °C or its WVI jumps by 10 or more points.
 
-**Intake.** Gemini (`gemini-2.5-flash`, structured output against a JSON schema) extracts people, children, elderly, items, urgency, landmark and a neutral summary. The server then:
+**Intake.** Gemini (`gemini-3.5-flash-lite`, structured output against a JSON schema) extracts people, children, elderly, items, urgency, landmark and a neutral summary. The server then:
 
 - validates and clamps every field;
 - matches the landmark to a zone;

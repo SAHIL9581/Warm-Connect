@@ -4,7 +4,7 @@ Description: WarmConnect - winter relief network backend
 
 Parameters:
   GeminiApiKey: { Type: String, NoEcho: true, Default: "" }
-  GeminiModel: { Type: String, Default: gemini-2.5-flash }
+  GeminiModel: { Type: String, Default: gemini-3.5-flash-lite }
   CoordinatorKey: { Type: String, NoEcho: true, Default: winter-demo }
   CoordinatorEmail: { Type: String, Default: "" }
   AllowedOrigin: { Type: String, Default: "*" }
