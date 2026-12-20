@@ -2,6 +2,10 @@
 
 *An intelligent winter relief network, built on AWS for Winter Hacks.*
 
+**Live app:** https://main.d3datwc45h10q3.amplifyapp.com · **API:** https://gop93catj1.execute-api.ap-south-1.amazonaws.com/api/health · **Code:** https://github.com/SAHIL9581/Warm-Connect
+
+Coordinator key for the demo: `winter-demo`. All data is illustrative demo data.
+
 ## 1. Problem
 
 Every winter, cold waves across North India hit the people with the least cover hardest. That includes homeless people, migrant workers, patients' families sleeping outside hospitals, and the elderly. Help exists: donors with blankets, NGOs with hubs, volunteers with bikes and vans. What fails is **coordination**:

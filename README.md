@@ -2,6 +2,14 @@
 
 > Built for the WeMakeDevs × AWS **Winter Hacks** ("Build for winter, run it on AWS").
 
+## Try it live
+
+- **App:** https://main.d3datwc45h10q3.amplifyapp.com (AWS Amplify Hosting, installable on phones)
+- **API:** https://gop93catj1.execute-api.ap-south-1.amazonaws.com/api/health (API Gateway + Lambda in `ap-south-1`)
+- **Coordinator key:** `winter-demo` (a demo guard, not real auth). Use **Reset demo** in the top banner to restore the seed data.
+
+All hubs, volunteers and donors are fictional, and zone figures are illustrative.
+
 WarmConnect works out where the cold will hurt most tonight. It turns a Hindi voice note like *"Kashmere Gate flyover ke neeche 6 log hain, 2 bachche, kambal nahi hai"* into a verified request, then routes the right blankets from the nearest hub to that spot with a volunteer. Donors can watch their own blankets arrive.
 
 | Role | What they do |
