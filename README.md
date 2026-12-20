@@ -4,7 +4,7 @@
 
 ## Try it live
 
-- **Demo video (2:34):** [docs/WarmConnect-demo.mp4](docs/WarmConnect-demo.mp4): the full flow on the live site, from report to delivery to the donor ledger, plus the AWS architecture
+- **Demo video (2:34):** https://youtu.be/JeTYb-xXooo (also in the repo: [docs/WarmConnect-demo.mp4](docs/WarmConnect-demo.mp4)): the full flow on the live site, from report to delivery to the donor ledger, plus the AWS architecture
 - **App:** https://main.d3datwc45h10q3.amplifyapp.com (AWS Amplify Hosting, installable on phones)
 - **API:** https://gop93catj1.execute-api.ap-south-1.amazonaws.com/api/health (API Gateway + Lambda in `ap-south-1`)
 - **Coordinator key:** `winter-demo` (a demo guard, not real auth). Use **Reset demo** in the top banner to restore the seed data.
