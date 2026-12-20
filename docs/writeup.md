@@ -2,7 +2,7 @@
 
 *An intelligent winter relief network, built on AWS for Winter Hacks.*
 
-**Live app:** https://main.d3datwc45h10q3.amplifyapp.com · **API:** https://gop93catj1.execute-api.ap-south-1.amazonaws.com/api/health · **Code:** https://github.com/SAHIL9581/Warm-Connect
+**Demo video:** [WarmConnect-demo.mp4](WarmConnect-demo.mp4) · **Live app:** https://main.d3datwc45h10q3.amplifyapp.com · **API:** https://gop93catj1.execute-api.ap-south-1.amazonaws.com/api/health · **Code:** https://github.com/SAHIL9581/Warm-Connect
 
 Coordinator key for the demo: `winter-demo`. All data is illustrative demo data.
 
