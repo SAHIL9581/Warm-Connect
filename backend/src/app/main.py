@@ -19,9 +19,11 @@ app = FastAPI(title="WarmConnect API", version="1.0.0",
               description="Intelligent winter relief network: WVI, AI intake, allocation, trust ledger.")
 
 origins = [o.strip() for o in get_settings().allowed_origin.split(",") if o.strip()]
-if get_settings().app_env != "aws":  # Lambda: API Gateway HTTP API handles CORS
-    app.add_middleware(CORSMiddleware, allow_origins=origins or ["*"], allow_methods=["*"],
-                       allow_headers=["content-type", "x-coordinator-key"])
+# Also on Lambda: the catch-all ANY /{proxy+} route sends browser preflight (OPTIONS)
+# requests to the app, so the app must answer them with 200 or every POST fails.
+# API Gateway still applies its own CORS configuration to the responses.
+app.add_middleware(CORSMiddleware, allow_origins=origins or ["*"], allow_methods=["*"],
+                   allow_headers=["content-type", "x-coordinator-key"])
 
 for r in (core, needs, pledges, volunteers, missions):
     app.include_router(r.router)
